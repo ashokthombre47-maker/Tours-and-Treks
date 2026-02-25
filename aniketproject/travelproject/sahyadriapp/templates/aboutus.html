@@ -1,0 +1,787 @@
+{% extends "navbar.html" %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <!-- basic -->
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <!-- site metas -->
+      <title>About Us - Sahyadri Tours and Adventure</title>
+      <meta name="keywords" content="Sahyadri tours, adventure, trekking, Western Ghats">
+      <meta name="description" content="Learn about Sahyadri Tours and Adventure - Your gateway to exploring the majestic Western Ghats">
+      <meta name="author" content="Sahyadri Tours">
+      
+      <!-- Bootstrap CSS -->
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" rel="stylesheet">
+      
+      <!-- Font Awesome -->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+      
+      <!-- Google Fonts -->
+      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+      
+      <!-- Embedded CSS -->
+      <style>
+         /* Global Styles */
+         * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+         }
+         
+         body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+         }
+         
+         .padding_left_10 {
+            padding-left: 10px;
+         }
+         
+         .margin_top90 {
+            margin-top: 90px;
+         }
+         
+         /* About Section Styles */
+         .about_section {
+            padding: 80px 0;
+            background: linear-gradient(to bottom, #ffffff 0%, #f1f8ff 100%);
+         }
+         
+         .about_taital_box {
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            height: 100%;
+            transition: transform 0.3s ease;
+         }
+         
+         .about_taital_box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+         }
+         
+         .about_taital {
+            color: #1e3c72;
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            position: relative;
+            padding-bottom: 15px;
+         }
+         
+         .about_taital:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: #ffd700;
+            border-radius: 2px;
+         }
+         
+         .about_taital_1 {
+            color: #2a5298;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 20px;
+         }
+         
+         .about_text {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+         }
+         
+         .image_iman {
+            text-align: center;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+         }
+         
+         .about_img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+         }
+         
+         .about_img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+         }
+         
+         .hrr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #1e3c72, transparent);
+            margin: 60px 0;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+         }
+         
+         .abouttworow {
+            margin-top: 40px;
+         }
+         
+         /* Mission & Vision Section */
+         .mission_section {
+            padding: 60px 0;
+            background: #1e3c72;
+            color: white;
+            border-radius: 20px;
+            margin: 40px 0;
+         }
+         
+         .mission_box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            height: 100%;
+            transition: all 0.3s ease;
+         }
+         
+         .mission_box:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+         }
+         
+         .mission_title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #ffd700;
+         }
+         
+         .mission_icon {
+            font-size: 48px;
+            color: #ffd700;
+            margin-bottom: 20px;
+            display: block;
+         }
+         
+         /* Team Section */
+         .team_section {
+            padding: 60px 0;
+         }
+         
+         .team_card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+         }
+         
+         .team_card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+         }
+         
+         .team_img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+         }
+         
+         .team_info {
+            padding: 25px;
+         }
+         
+         .team_name {
+            color: #1e3c72;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 5px;
+         }
+         
+         .team_role {
+            color: #2a5298;
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-weight: 500;
+         }
+         
+         /* Values Section */
+         .values_section {
+            padding: 60px 0;
+            background: #f1f8ff;
+            border-radius: 20px;
+            margin: 40px 0;
+         }
+         
+         .value_item {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+         }
+         
+         .value_item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+         }
+         
+         .value_icon {
+            font-size: 40px;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            display: block;
+         }
+         
+         /* Stats Counter */
+         .stats_counter {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 60px 0;
+            border-radius: 20px;
+            margin: 60px 0;
+            color: white;
+         }
+         
+         .stat_item {
+            text-align: center;
+            padding: 20px;
+         }
+         
+         .stat_number {
+            font-size: 48px;
+            font-weight: 800;
+            color: #ffd700;
+            margin-bottom: 10px;
+            font-family: 'Poppins', sans-serif;
+         }
+         
+         .stat_label {
+            font-size: 18px;
+            font-weight: 500;
+            opacity: 0.9;
+         }
+
+         /* Added image container styles */
+         .image-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+         }
+
+         .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+         }
+
+         .image-container:hover img {
+            transform: scale(1.05);
+         }
+
+         .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(30, 60, 114, 0.9), transparent);
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+         }
+
+         .image-container:hover .image-overlay {
+            transform: translateY(0);
+         }
+
+         /* Fallback for broken images */
+         .broken-image {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #1e3c72, #2a5298);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            text-align: center;
+            border-radius: 15px;
+            flex-direction: column;
+            padding: 20px;
+         }
+
+         /* Fix for layout_padding class */
+         .layout_padding {
+            padding: 60px 0;
+         }
+
+         /* Animation Classes */
+         .animated {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+         }
+
+         .slide-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+         }
+
+         .fade-in {
+            opacity: 0;
+            transition: opacity 0.6s ease;
+         }
+
+         @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+         }
+
+         @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+         }
+
+         /* Responsive Design */
+         @media (max-width: 768px) {
+            .about_taital {
+               font-size: 32px;
+            }
+            
+            .about_taital_1 {
+               font-size: 22px;
+            }
+            
+            .about_taital_box {
+               padding: 20px;
+               margin-bottom: 30px;
+            }
+            
+            .about_img {
+               margin-bottom: 30px;
+            }
+            
+            .hrr {
+               margin: 40px 0;
+            }
+            
+            .layout_padding {
+               padding: 40px 0;
+            }
+         }
+         
+         @media (max-width: 576px) {
+            .about_taital {
+               font-size: 28px;
+            }
+            
+            .about_taital_1 {
+               font-size: 20px;
+            }
+            
+            .about_section {
+               padding: 40px 0;
+            }
+            
+            .mission_section, .values_section {
+               padding: 40px 20px;
+               margin: 20px 0;
+            }
+            
+            .stats_counter {
+               padding: 40px 0;
+               margin: 40px 0;
+            }
+            
+            .stat_number {
+               font-size: 36px;
+            }
+         }
+      </style>
+   </head>
+   <body>
+      
+      <!-- about section start -->
+      <div class="about_section layout_padding">
+         <div class="container">
+            <div class="about_section_2">
+               <div class="row slide-up">
+                  <div class="col-md-6"> 
+                     <div class="about_taital_box">
+                        <h1 class="about_taital">About Us</h1>
+                        <h1 class="about_taital_1">SAHYADRI Tours & Adventure</h1>
+                        <p class="about_text">At SAHYADRI TOURS & ADVENTURE, we believe that travel is more than just a journey; it's about creating memories filled with adventure, culture, and excitement. Founded by a team of passionate explorers, our mission is to inspire, educate, and fulfill dreams by providing zealous travel experiences that connect you with the world's most breathtaking destinations.</p>
+                        <p class="about_text">We are dedicated to making travel accessible and enjoyable for everyone, ensuring every trip is a life-changing experience. Our team of experienced guides, adventure experts, and travel enthusiasts work tirelessly to create unforgettable moments in the majestic Sahyadri mountains.</p>
+                        <p class="about_text">Join us as we explore the hidden gems, conquer the highest peaks, and create stories that last a lifetime. Your adventure begins here!</p>
+                     </div>
+                  </div>
+                  <div class="col-md-6"> 
+                     <div class="image_iman">
+                        <div class="image-container" style="height: 400px;">
+                           <img src="https://images.pexels.com/photos/1761279/pexels-photo-1761279.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" 
+                                alt="Sahyadri Mountains" 
+                                class="about_img">
+                           <div class="image-overlay">
+                              <h4><i class="fa fa-mountain" style="margin-right: 10px;"></i>Sahyadri Range</h4>
+                              <p>Western Ghats, India</p>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <hr class="hrr">
+               
+               <!-- Mission & Vision -->
+               <div class="mission_section slide-up">
+                  <div class="row">
+                     <div class="col-md-6 mb-4">
+                        <div class="mission_box">
+                           <i class="fa fa-bullseye mission_icon"></i>
+                           <h3 class="mission_title">Our Mission</h3>
+                           <p class="about_text" style="color: rgba(255,255,255,0.9);">To inspire and enable people to explore the natural beauty of the Western Ghats through safe, sustainable, and memorable adventure experiences. We strive to foster a deep appreciation for nature while promoting responsible tourism practices.</p>
+                        </div>
+                     </div>
+                     <div class="col-md-6 mb-4">
+                        <div class="mission_box">
+                           <i class="fa fa-eye mission_icon"></i>
+                           <h3 class="mission_title">Our Vision</h3>
+                           <p class="about_text" style="color: rgba(255,255,255,0.9);">To become the most trusted and preferred adventure tour operator in the Sahyadri region, recognized for excellence in service, safety, and sustainable tourism practices while creating lifelong memories for our guests.</p>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Stats Counter -->
+               <div class="stats_counter slide-up">
+                  <div class="row">
+                     <div class="col-md-3 col-6">
+                        <div class="stat_item">
+                           <div class="stat_number" data-count="500">0</div>
+                           <div class="stat_label">Happy Customers</div>
+                        </div>
+                     </div>
+                     <div class="col-md-3 col-6">
+                        <div class="stat_item">
+                           <div class="stat_number" data-count="50">0</div>
+                           <div class="stat_label">Tours Conducted</div>
+                        </div>
+                     </div>
+                     <div class="col-md-3 col-6">
+                        <div class="stat_item">
+                           <div class="stat_number" data-count="25">0</div>
+                           <div class="stat_label">Expert Guides</div>
+                        </div>
+                     </div>
+                     <div class="col-md-3 col-6">
+                        <div class="stat_item">
+                           <div class="stat_number" data-count="100">0</div>
+                           <div class="stat_label">5-Star Reviews</div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Values Section -->
+               <div class="values_section slide-up">
+                  <div class="row">
+                     <div class="col-md-12 text-center mb-5">
+                        <h2 style="color: #1e3c72;">Our Core Values</h2>
+                        <p class="text-muted">The principles that guide everything we do</p>
+                     </div>
+                  </div>
+                  <div class="row">
+                     <div class="col-md-4 mb-4">
+                        <div class="value_item">
+                           <i class="fa fa-shield value_icon"></i>
+                           <h4 style="color: #1e3c72;">Safety First</h4>
+                           <p>Your safety is our top priority. All our guides are certified and equipment is regularly inspected.</p>
+                           <div class="image-container mt-3" style="height: 150px;">
+                              <img src="https://cdn.pixabay.com/photo/2017/06/21/00/22/equipment-2425749_1280.jpg" 
+                                   alt="Safety Equipment" 
+                                   style="border-radius: 10px;">
+                           </div>
+                        </div>
+                     </div>
+                     <div class="col-md-4 mb-4">
+                        <div class="value_item">
+                           <i class="fa fa-leaf value_icon"></i>
+                           <h4 style="color: #1e3c72;">Sustainable Tourism</h4>
+                           <p>We follow eco-friendly practices and promote responsible tourism to preserve nature.</p>
+                           <div class="image-container mt-3" style="height: 150px;">
+                              <img src="https://images.pexels.com/photos/1072179/pexels-photo-1072179.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                                   alt="Sustainable Tourism" 
+                                   style="border-radius: 10px;">
+                           </div>
+                        </div>
+                     </div>
+                     <div class="col-md-4 mb-4">
+                        <div class="value_item">
+                           <i class="fa fa-users value_icon"></i>
+                           <h4 style="color: #1e3c72;">Customer Focus</h4>
+                           <p>We tailor experiences to meet individual needs and ensure complete satisfaction.</p>
+                           <div class="image-container mt-3" style="height: 150px;">
+                              <img src="https://images.pexels.com/photos/2422290/pexels-photo-2422290.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                                   alt="Happy Customers" 
+                                   style="border-radius: 10px;">
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Our Story -->
+               <div class="row abouttworow slide-up">
+                  <div class="col-md-6"> 
+                     <div class="image_iman">
+                        <div class="image-container" style="height: 400px;">
+                           <img src="https://images.pexels.com/photos/775201/pexels-photo-775201.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" 
+                                alt="Our Journey" 
+                                class="about_img">
+                           <div class="image-overlay">
+                              <h4><i class="fa fa-compass" style="margin-right: 10px;"></i>Our Journey Begins</h4>
+                              <p>Exploring new horizons since 2015</p>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-md-6"> 
+                     <div class="about_taital_box">
+                        <h2 class="about_taital_1">Our Story</h2>
+                        <p class="about_text">What began as a passion for exploring the Sahyadri mountains among friends has grown into a full-fledged adventure company. Our founders, experienced trekkers and nature enthusiasts, noticed the lack of organized, safe, and informative tours in the region.</p>
+                        <p class="about_text">Driven by their love for the mountains and a desire to share its beauty with others, they established Sahyadri Tours & Adventure. Today, we're proud to have introduced thousands of people to the wonders of the Western Ghats while maintaining our commitment to safety, sustainability, and exceptional service.</p>
+                        <p class="about_text">We continue to explore new trails, develop unique experiences, and build a community of adventure lovers who share our passion for the great outdoors.</p>
+                        <div class="image-container mt-4" style="height: 200px;">
+                           <img src="https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                                alt="Our Team" 
+                                style="border-radius: 10px;">
+                        </div>
+                     </div>
+                  </div>
+               </div>
+
+               <!-- Gallery Section -->
+               <div class="row slide-up mt-5">
+                  <div class="col-md-12 text-center mb-4">
+                     <h2 style="color: #1e3c72;">Our Adventures</h2>
+                     <p class="text-muted">A glimpse into the experiences we create</p>
+                  </div>
+                  <div class="col-md-4 mb-4">
+                     <div class="image-container" style="height: 250px;">
+                        <img src="https://images.pexels.com/photos/355241/pexels-photo-355241.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                             alt="Trekking Adventure" 
+                             style="border-radius: 10px;">
+                        <div class="image-overlay">
+                           <h5>Trekking Expeditions</h5>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-md-4 mb-4">
+                     <div class="image-container" style="height: 250px;">
+                        <img src="https://images.pexels.com/photos/45241/tent-camp-night-star-45241.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                             alt="Camping" 
+                             style="border-radius: 10px;">
+                        <div class="image-overlay">
+                           <h5>Camping Under Stars</h5>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-md-4 mb-4">
+                     <div class="image-container" style="height: 250px;">
+                        <img src="https://images.pexels.com/photos/624015/pexels-photo-624015.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                             alt="Nature Exploration" 
+                             style="border-radius: 10px;">
+                        <div class="image-overlay">
+                           <h5>Nature Exploration</h5>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+
+               <!-- Team Section -->
+               <div class="team_section slide-up mt-5">
+                  <div class="row">
+                     <div class="col-md-12 text-center mb-5">
+                        <h2 style="color: #1e3c72;">Meet Our Expert Guides</h2>
+                        <p class="text-muted">Professional guides with extensive mountain experience</p>
+                     </div>
+                  </div>
+                  <div class="row">
+                     <div class="col-md-3 mb-4">
+                        <div class="team_card">
+                           <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400" 
+                                alt="Guide 1" 
+                                class="team_img">
+                           <div class="team_info">
+                              <h5 class="team_name">Rajesh Kumar</h5>
+                              <p class="team_role">Lead Mountain Guide</p>
+                              <p class="about_text" style="font-size: 14px;">15+ years of experience in Sahyadri mountains</p>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="col-md-3 mb-4">
+                        <div class="team_card">
+                           <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=400" 
+                                alt="Guide 2" 
+                                class="team_img">
+                           <div class="team_info">
+                              <h5 class="team_name">Priya Sharma</h5>
+                              <p class="team_role">Wildlife Expert</p>
+                              <p class="about_text" style="font-size: 14px;">Specialist in Western Ghats flora & fauna</p>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="col-md-3 mb-4">
+                        <div class="team_card">
+                           <img src="https://images.pexels.com/photos/837358/pexels-photo-837358.jpeg?auto=compress&cs=tinysrgb&w=400" 
+                                alt="Guide 3" 
+                                class="team_img">
+                           <div class="team_info">
+                              <h5 class="team_name">Arun Patel</h5>
+                              <p class="team_role">Adventure Specialist</p>
+                              <p class="about_text" style="font-size: 14px;">Rock climbing and rappelling expert</p>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="col-md-3 mb-4">
+                        <div class="team_card">
+                           <img src="https://images.pexebls.com/photos/3785077/pexels-photo-3785077.jpeg?auto=compress&cs=tinysrgb&w=400" 
+                                alt="Guide 4" 
+                                class="team_img"
+                                onerror="this.onerror=null; this.src='https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400';">
+                           <div class="team_info">
+                              <h5 class="team_name">Meera Desai</h5>
+                              <p class="team_role">Cultural Guide</p>
+                              <p class="about_text" style="font-size: 14px;">Local history and culture specialist</p>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <!-- about section end -->
+      
+      <!-- Javascript files-->
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+      
+      <!-- Custom JavaScript -->
+      <script>
+         document.addEventListener('DOMContentLoaded', function() {
+             // Fix animation delays
+             const slideUps = document.querySelectorAll('.slide-up');
+             slideUps.forEach((element, index) => {
+                 element.style.animationDelay = (index * 0.2) + 's';
+             });
+             
+             // Stats counter animation
+             function animateCounter() {
+                 const counters = document.querySelectorAll('.stat_number');
+                 
+                 counters.forEach(counter => {
+                     const target = parseInt(counter.getAttribute('data-count'));
+                     const duration = 2000; // 2 seconds
+                     const step = target / (duration / 16); // 60fps
+                     let current = 0;
+                     
+                     const timer = setInterval(() => {
+                         current += step;
+                         if (current >= target) {
+                             counter.textContent = target;
+                             clearInterval(timer);
+                         } else {
+                             counter.textContent = Math.floor(current);
+                         }
+                     }, 16);
+                 });
+             }
+             
+             // Start counter when in viewport
+             const observer = new IntersectionObserver((entries) => {
+                 entries.forEach(entry => {
+                     if (entry.isIntersecting) {
+                         animateCounter();
+                         observer.unobserve(entry.target);
+                     }
+                 });
+             }, { threshold: 0.5 });
+             
+             const statsSection = document.querySelector('.stats_counter');
+             if (statsSection) {
+                 observer.observe(statsSection);
+             }
+             
+             // Animation on scroll
+             const scrollObserver = new IntersectionObserver((entries) => {
+                 entries.forEach(entry => {
+                     if (entry.isIntersecting) {
+                         entry.target.classList.add('animated');
+                     }
+                 });
+             }, {
+                 threshold: 0.1,
+                 rootMargin: '0px 0px -50px 0px'
+             });
+             
+             // Observe all animated elements
+             document.querySelectorAll('.slide-up, .fade-in').forEach(element => {
+                 scrollObserver.observe(element);
+             });
+
+             // Fix for broken images
+             const images = document.querySelectorAll('img');
+             images.forEach(img => {
+                 img.addEventListener('error', function() {
+                     // Provide a reliable fallback image
+                     if (this.src.includes('3785077')) {
+                         this.src = 'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400';
+                         this.alt = 'Guide Portrait';
+                     } else {
+                         this.src = 'https://images.pexels.com/photos/1402787/pexels-photo-1402787.jpeg?auto=compress&cs=tinysrgb&w=800';
+                         this.alt = 'Mountain Landscape';
+                     }
+                 });
+             });
+
+             // Initialize all slide-up elements as animated
+             setTimeout(() => {
+                 const elements = document.querySelectorAll('.slide-up');
+                 elements.forEach(el => {
+                     if (el.getBoundingClientRect().top < window.innerHeight) {
+                         el.classList.add('animated');
+                     }
+                 });
+             }, 100);
+         });
+
+         // Also trigger animations on scroll
+         window.addEventListener('scroll', function() {
+             const elements = document.querySelectorAll('.slide-up:not(.animated)');
+             elements.forEach(el => {
+                 const rect = el.getBoundingClientRect();
+                 if (rect.top < window.innerHeight - 100) {
+                     el.classList.add('animated');
+                 }
+             });
+         });
+      </script>
+   </body>
+</html>
+{% endblock %}

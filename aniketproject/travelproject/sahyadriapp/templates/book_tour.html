@@ -1,0 +1,113 @@
+{% extends 'navbar.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Book {{ tour.name }}</h2>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Tour Details</h5>
+                    <p><strong>Location:</strong> {{ tour.location }}</p>
+                    <p><strong>Duration:</strong> {{ tour.duration }} days</p>
+                    <p><strong>Price per person:</strong> ₹{{ tour.price }}</p>
+                    <p><strong>Available seats:</strong> {{ tour.available_seats }}</p>
+                    <p><strong>Scheduled Date:</strong> {{ tour.date }}</p>
+                    <p>{{ tour.description|linebreaks }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Booking Form</h5>
+                      <form action="{% url 'book_tour' tour_id=tour.id %}" method="post">
+                        {% csrf_token %}
+                           <div class="mb-3">
+                            <label class="form-label">Booking Date</label>
+                            {{ form.booking_for_date }}
+                            {% if form.booking_for_date.errors %}
+                                <div class="text-danger">{{ form.booking_for_date.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Number of People</label>
+                            {{ form.number_of_people }}
+                            {% if form.number_of_people.errors %}
+                                <div class="text-danger">{{ form.number_of_people.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Special Requirements</label>
+                            {{ form.special_requirements }}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Estimated Total</label>
+                            <input type="text" class="form-control" id="estimatedTotal" readonly>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                        <a href="{% url 'tours' %}" class="btn btn-secondary">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get the price safely
+    const pricePerPerson = parseFloat("{{ tour.price }}") || 0;
+    const peopleInput = document.querySelector('#id_number_of_people');
+    const totalDisplay = document.querySelector('#estimatedTotal');
+    
+    if (peopleInput && totalDisplay) {
+        function calculateTotal() {
+            const people = parseInt(peopleInput.value) || 0;
+            const total = people * pricePerPerson;
+            totalDisplay.value = '₹' + total.toFixed(2);
+        }
+        
+        peopleInput.addEventListener('input', calculateTotal);
+        
+        // Initial calculation
+        calculateTotal();
+        
+        // Also calculate when page loads
+        window.addEventListener('load', calculateTotal);
+    } else {
+        console.error('Could not find required elements');
+        
+        // Fallback: Create estimated total display if it doesn't exist
+        if (!totalDisplay && peopleInput) {
+            const form = peopleInput.closest('form');
+            if (form) {
+                // Create a new total display element
+                const newTotalDisplay = document.createElement('input');
+                newTotalDisplay.type = 'text';
+                newTotalDisplay.className = 'form-control';
+                newTotalDisplay.id = 'estimatedTotal';
+                newTotalDisplay.readOnly = true;
+                newTotalDisplay.placeholder = 'Estimated Total';
+                
+                // Insert after people input
+                peopleInput.parentNode.insertBefore(newTotalDisplay, peopleInput.nextSibling);
+                
+                // Now calculate with the new element
+                const calculate = function() {
+                    const people = parseInt(peopleInput.value) || 0;
+                    const total = people * pricePerPerson;
+                    newTotalDisplay.value = '₹' + total.toFixed(2);
+                };
+                
+                peopleInput.addEventListener('input', calculate);
+                calculate();
+            }
+        }
+    }
+});
+</script>
+{% endblock %}

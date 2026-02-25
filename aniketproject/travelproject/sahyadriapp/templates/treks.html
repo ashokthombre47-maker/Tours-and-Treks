@@ -1,0 +1,1634 @@
+{% extends "navbar.html" %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <!-- basic -->
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <!-- site metas -->
+      <title>Treks - Sahyadri Tours and Adventure</title>
+      <meta name="keywords" content="Sahyadri treks, adventure trekking, mountain climbing, Western Ghats treks">
+      <meta name="description" content="Explore challenging and scenic treks in the Sahyadri mountains with expert guides">
+      <meta name="author" content="Sahyadri Tours">
+      
+      <!-- Bootstrap CSS -->
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" rel="stylesheet">
+      
+      <!-- Font Awesome -->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+      
+      <!-- Google Fonts -->
+      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+      
+      <!-- Embedded CSS -->
+      <style>
+         /* Global Styles */
+         * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+         }
+         
+         body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+         }
+         
+         .layout_padding {
+            padding: 60px 0;
+         }
+         
+         .margin_top90 {
+            margin-top: 90px;
+         }
+         
+         .padding_left_10 {
+            padding-left: 10px;
+         }
+         
+         /* Page Header */
+         .page_header {
+            background: linear-gradient(rgba(30, 60, 114, 0.9), rgba(42, 82, 152, 0.9)), url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 60px;
+         }
+         
+         .page_header h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+         }
+         
+         .page_header p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+            color: rgba(255,255,255,0.9);
+         }
+         
+         /* Treks Section */
+         .treks_section {
+            background: linear-gradient(to bottom, #ffffff 0%, #f1f8ff 100%);
+         }
+         
+         .trek_card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            height: 100%;
+         }
+         
+         .trek_card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+         }
+         
+         .trek_img {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+         }
+         
+         .trek_img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+         }
+         
+         .trek_card:hover .trek_img img {
+            transform: scale(1.1);
+         }
+         
+         .trek_badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+         }
+         
+         .difficulty_badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+         }
+         
+         .difficulty_easy {
+            background: #28a745;
+            color: white;
+         }
+         
+         .difficulty_medium {
+            background: #ffc107;
+            color: #212529;
+         }
+         
+         .difficulty_hard {
+            background: #dc3545;
+            color: white;
+         }
+         
+         .difficulty_expert {
+            background: #6f42c1;
+            color: white;
+         }
+         
+         .trek_content {
+            padding: 25px;
+         }
+         
+         .trek_title {
+            color: #1e3c72;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            min-height: 54px;
+         }
+         
+         .trek_duration {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+         }
+         
+         .trek_duration i {
+            color: #ffd700;
+         }
+         
+         .trek_description {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            min-height: 84px;
+         }
+         
+         .trek_features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+         }
+         
+         .trek_features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #555;
+         }
+         
+         .trek_features i {
+            color: #28a745;
+            width: 16px;
+         }
+         
+         .trek_stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+         }
+         
+         .stat_item {
+            text-align: center;
+            flex: 1;
+         }
+         
+         .stat_value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e3c72;
+            display: block;
+         }
+         
+         .stat_label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+         }
+         
+         .trek_price {
+            color: #1e3c72;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-align: center;
+         }
+         
+         .trek_price span {
+            font-size: 14px;
+            color: #888;
+            font-weight: normal;
+         }
+         
+         .read_bt {
+            text-align: center;
+         }
+         
+         .read_bt a {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #1e3c72;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid #1e3c72;
+            width: 100%;
+            text-align: center;
+         }
+         
+         .read_bt a:hover {
+            background: transparent;
+            color: #1e3c72;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(30, 60, 114, 0.2);
+         }
+         
+         .read_bt a.login-btn {
+            background: #28a745;
+            border-color: #28a745;
+         }
+         
+         .read_bt a.login-btn:hover {
+            background: transparent;
+            color: #28a745;
+         }
+         
+         /* Trek Categories */
+         .categories_section {
+            background: #f8f9fa;
+            padding: 40px 0;
+            margin-bottom: 60px;
+         }
+         
+         .category_filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+         }
+         
+         .category_btn {
+            padding: 10px 25px;
+            background: white;
+            border: 2px solid #1e3c72;
+            color: #1e3c72;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+         }
+         
+         .category_btn:hover, .category_btn.active {
+            background: #1e3c72;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 60, 114, 0.2);
+         }
+         
+         /* Search & Filter */
+         .search_section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+         }
+         
+         .search_input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+         }
+         
+         .search_input:focus {
+            outline: none;
+            border-color: #1e3c72;
+            box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
+         }
+         
+         /* Safety & Preparation Section */
+         .safety_section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 80px 0;
+            margin: 80px 0;
+            border-radius: 20px;
+         }
+         
+         .safety_item {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            height: 100%;
+            transition: all 0.3s ease;
+         }
+         
+         .safety_item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+         }
+         
+         .safety_icon {
+            font-size: 48px;
+            color: #ffd700;
+            margin-bottom: 20px;
+            display: block;
+         }
+         
+         .safety_title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+         }
+         
+         /* Gear Checklist */
+         .gear_section {
+            background: #f1f8ff;
+            padding: 60px 0;
+            border-radius: 20px;
+            margin: 40px 0;
+         }
+         
+         .gear_item {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+            text-align: center;
+         }
+         
+         .gear_item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+         }
+         
+         .gear_icon {
+            font-size: 40px;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            display: block;
+         }
+         
+         /* Footer Styles */
+         .footer_section {
+            background: #1e3c72;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+         }
+         
+         .footer_social_icon ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            padding: 0;
+            margin-bottom: 20px;
+         }
+         
+         .footer_social_icon li {
+            margin: 0 15px;
+         }
+         
+         .footer_social_icon a {
+            color: white;
+            font-size: 24px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            text-align: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+         }
+         
+         .footer_social_icon a:hover {
+            background: #ffd700;
+            color: #1e3c72;
+            transform: translateY(-5px) rotate(360deg);
+         }
+         
+         .location_text ul {
+            list-style: none;
+            padding: 0;
+            text-align: center;
+            margin-bottom: 30px;
+         }
+         
+         .location_text li {
+            display: inline-block;
+            margin: 0 20px;
+         }
+         
+         .location_text a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s ease;
+         }
+         
+         .location_text a:hover {
+            color: #ffd700;
+         }
+         
+         .form-group {
+            max-width: 500px;
+            margin: 0 auto 30px;
+            position: relative;
+         }
+         
+         .update_mail {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            resize: vertical;
+            min-height: 100px;
+         }
+         
+         .update_mail:focus {
+            outline: none;
+            border-color: #ffd700;
+            background: rgba(255,255,255,0.2);
+         }
+         
+         .update_mail::placeholder {
+            color: rgba(255,255,255,0.7);
+         }
+         
+         .subscribe_bt {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+         }
+         
+         .subscribe_bt a {
+            color: white;
+            background: #28a745;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+         }
+         
+         .subscribe_bt a:hover {
+            background: #218838;
+            transform: rotate(90deg);
+         }
+         
+         /* Copyright Section */
+         .copyright_section {
+            background: #0d1c3d;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+         }
+         
+         .copyright_text {
+            margin: 0;
+            font-size: 14px;
+         }
+         
+         .copyright_text a {
+            color: #ffd700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+         }
+         
+         .copyright_text a:hover {
+            color: white;
+            text-decoration: underline;
+         }
+         
+         /* Animation Classes */
+         .fade-in {
+            animation: fadeIn 1s ease-in;
+         }
+         
+         @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+         }
+         
+         .slide-up {
+            animation: slideUp 0.8s ease-out;
+         }
+         
+         @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+         }
+         
+         /* Pagination */
+         .pagination_section {
+            margin-top: 60px;
+            text-align: center;
+         }
+         
+         .pagination {
+            display: inline-flex;
+            gap: 10px;
+         }
+         
+         .page-item .page-link {
+            color: #1e3c72;
+            border: 2px solid #1e3c72;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+         }
+         
+         .page-item.active .page-link,
+         .page-item .page-link:hover {
+            background: #1e3c72;
+            color: white;
+            border-color: #1e3c72;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 60, 114, 0.2);
+         }
+         
+         /* Responsive Design */
+         @media (max-width: 768px) {
+            .page_header h1 {
+               font-size: 36px;
+            }
+            
+            .page_header p {
+               font-size: 18px;
+            }
+            
+            .trek_title {
+               font-size: 20px;
+               min-height: auto;
+            }
+            
+            .trek_description {
+               min-height: auto;
+            }
+            
+            .category_filter {
+               gap: 10px;
+            }
+            
+            .category_btn {
+               padding: 8px 20px;
+               font-size: 14px;
+            }
+            
+            .trek_stats {
+               flex-direction: column;
+               gap: 15px;
+            }
+            
+            .location_text li {
+               display: block;
+               margin: 10px 0;
+            }
+            
+            .footer_social_icon li {
+               margin: 0 10px;
+            }
+         }
+         
+         @media (max-width: 576px) {
+            .page_header {
+               padding: 60px 0;
+            }
+            
+            .page_header h1 {
+               font-size: 28px;
+            }
+            
+            .page_header p {
+               font-size: 16px;
+            }
+            
+            .layout_padding {
+               padding: 40px 0;
+            }
+            
+            .trek_content {
+               padding: 20px;
+            }
+         }
+         
+         /* Elevation Chart */
+         .elevation_chart {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 20px 0;
+         }
+         
+         .chart_bar {
+            height: 10px;
+            background: linear-gradient(to right, #28a745, #ffc107, #dc3545);
+            border-radius: 5px;
+            margin: 10px 0;
+            position: relative;
+         }
+         
+         .chart_labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #666;
+         }
+         
+         /* Fix for broken images */
+         .trek_img img {
+            background-color: #f5f5f5;
+         }
+         
+         .trek_img img:after {
+            content: "Image Loading...";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #666;
+            font-weight: bold;
+         }
+      </style>
+   </head>
+   <body>
+      
+      <!-- Page Header -->
+      <div class="page_header slide-up">
+         <div class="container">
+            <h1>Adventure Treks in Sahyadri</h1>
+            <p>Conquer the majestic peaks of the Western Ghats with our expertly guided treks. From beginner-friendly trails to challenging mountain climbs, we have the perfect adventure for you.</p>
+         </div>
+      </div>
+      
+      <!-- Search & Filter Section -->
+      <div class="container">
+         <div class="search_section slide-up">
+            <div class="row">
+               <div class="col-md-8 mb-3">
+                  <input type="text" class="search_input" id="trekSearch" placeholder="Search treks by name, location, or difficulty...">
+               </div>
+               <div class="col-md-4 mb-3">
+                  <select class="search_input" id="trekSort">
+                     <option value="">Sort by: Recommended</option>
+                     <option value="difficulty_asc">Difficulty: Easy to Hard</option>
+                     <option value="difficulty_desc">Difficulty: Hard to Easy</option>
+                     <option value="duration_asc">Duration: Short to Long</option>
+                     <option value="duration_desc">Duration: Long to Short</option>
+                     <option value="height_asc">Height: Low to High</option>
+                     <option value="height_desc">Height: High to Low</option>
+                  </select>
+               </div>
+            </div>
+         </div>
+         
+         <!-- Trek Categories -->
+         <div class="categories_section slide-up" style="animation-delay: 0.2s;">
+            <div class="container">
+               <div class="category_filter" id="categoryFilter">
+                  <button class="category_btn active" data-category="all">All Treks</button>
+                  <button class="category_btn" data-category="beginner">Beginner</button>
+                  <button class="category_btn" data-category="intermediate">Intermediate</button>
+                  <button class="category_btn" data-category="advanced">Advanced</button>
+                  <button class="category_btn" data-category="overnight">Overnight Treks</button>
+                  <button class="category_btn" data-category="oneday">One Day Treks</button>
+               </div>
+            </div>
+         </div>
+      </div>
+      
+      <!-- Treks Section -->
+      <div class="treks_section layout_padding">
+         <div class="container-fluid">
+            <div class="row" id="treksContainer">
+               <!-- Trek 1: RAIGAD -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="beginner oneday" data-difficulty="1" data-duration="1" data-height="1356">
+                  <div class="trek_card slide-up">
+                     <div class="trek_img">
+                        <div class="trek_badge">Most Popular</div>
+                        <div class="difficulty_badge difficulty_easy">Easy</div>
+                        <img src="https://images.unsplash.com/photo-1523952578875-e6bb18b26645?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Raigad Fort Trek" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+                     </div>
+                     <div class="trek_content">
+                        <h3 class="trek_title">RAIGAD FORT TREK</h3>
+                        <div class="trek_duration">
+                           <i class="fas fa-calendar-alt"></i> 1 Day Return
+                        </div>
+                        <p class="trek_description">Conquer the historic Raigad Fort, once the capital of Shivaji Maharaj's empire. Enjoy panoramic views and explore ancient ruins.</p>
+                        
+                        <div class="trek_stats">
+                           <div class="stat_item">
+                              <span class="stat_value">1,356m</span>
+                              <span class="stat_label">Height</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">4-5 hrs</span>
+                              <span class="stat_label">Trek Time</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">3 km</span>
+                              <span class="stat_label">Distance</span>
+                           </div>
+                        </div>
+                        
+                        <ul class="trek_features">
+                           <li><i class="fas fa-check"></i> Historic Fort Exploration</li>
+                           <li><i class="fas fa-check"></i> Ropeway Available</li>
+                           <li><i class="fas fa-check"></i> Guide Included</li>
+                        </ul>
+                        
+                        <div class="trek_price">₹1,499 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_trek' trek_id=1 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_trek' trek_id=1 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Trek 2: VASOTA -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="intermediate overnight" data-difficulty="3" data-duration="2" data-height="1172">
+                  <div class="trek_card slide-up" style="animation-delay: 0.1s;">
+                     <div class="trek_img">
+                        <div class="difficulty_badge difficulty_medium">Medium</div>
+                        <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Vasota Fort Trek" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+                     </div>
+                     <div class="trek_content">
+                        <h3 class="trek_title">VASOTA FORT TREK</h3>
+                        <div class="trek_duration">
+                           <i class="fas fa-calendar-alt"></i> 2 Days - 1 Night
+                        </div>
+                        <p class="trek_description">Wildlife-rich trek through dense forests to reach the majestic Vasota Fort in the middle of the jungle. Perfect for nature lovers.</p>
+                        
+                        <div class="trek_stats">
+                           <div class="stat_item">
+                              <span class="stat_value">1,172m</span>
+                              <span class="stat_label">Height</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">6-7 hrs</span>
+                              <span class="stat_label">Trek Time</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">14 km</span>
+                              <span class="stat_label">Distance</span>
+                           </div>
+                        </div>
+                        
+                        <ul class="trek_features">
+                           <li><i class="fas fa-check"></i> Jungle Camping</li>
+                           <li><i class="fas fa-check"></i> Boat Ride Included</li>
+                           <li><i class="fas fa-check"></i> Wildlife Spotting</li>
+                        </ul>
+                        
+                        <div class="trek_price">₹3,499 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_trek' trek_id=2 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_trek' trek_id=2 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Trek 3: HARISHCHANDRAGAD -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="advanced overnight" data-difficulty="4" data-duration="2" data-height="1422">
+                  <div class="trek_card slide-up" style="animation-delay: 0.2s;">
+                     <div class="trek_img">
+                        <div class="difficulty_badge difficulty_hard">Hard</div>
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Harishchandragad Trek" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+                     </div>
+                     <div class="trek_content">
+                        <h3 class="trek_title">HARISHCHANDRAGAD TREK</h3>
+                        <div class="trek_duration">
+                           <i class="fas fa-calendar-alt"></i> 2 Days - 1 Night
+                        </div>
+                        <p class="trek_description">Challenging trek to one of the most iconic forts in Maharashtra. Famous for Konkan Kada and ancient Shiva temple.</p>
+                        
+                        <div class="trek_stats">
+                           <div class="stat_item">
+                              <span class="stat_value">1,422m</span>
+                              <span class="stat_label">Height</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">8-9 hrs</span>
+                              <span class="stat_label">Trek Time</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">16 km</span>
+                              <span class="stat_label">Distance</span>
+                           </div>
+                        </div>
+                        
+                        <ul class="trek_features">
+                           <li><i class="fas fa-check"></i> Konkan Kada View</li>
+                           <li><i class="fas fa-check"></i> Temple Visit</li>
+                           <li><i class="fas fa-check"></i> Cave Exploration</li>
+                        </ul>
+                        
+                        <div class="trek_price">₹3,999 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_trek' trek_id=3 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_trek' trek_id=3 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Trek 4: KALSUBAI -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="intermediate oneday" data-difficulty="3" data-duration="1" data-height="1646">
+                  <div class="trek_card slide-up" style="animation-delay: 0.3s;">
+                     <div class="trek_img">
+                        <div class="trek_badge" style="background: #17a2b8;">Highest Peak</div>
+                        <div class="difficulty_badge difficulty_medium">Medium</div>
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Kalsubai Peak Trek" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+                     </div>
+                     <div class="trek_content">
+                        <h3 class="trek_title">KALSUBAI PEAK TREK</h3>
+                        <div class="trek_duration">
+                           <i class="fas fa-calendar-alt"></i> 1 Day Return
+                        </div>
+                        <p class="trek_description">Conquer the highest peak in Maharashtra at 1,646 meters. Enjoy breathtaking 360° views from the summit.</p>
+                        
+                        <div class="trek_stats">
+                           <div class="stat_item">
+                              <span class="stat_value">1,646m</span>
+                              <span class="stat_label">Height</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">6-7 hrs</span>
+                              <span class="stat_label">Trek Time</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">12 km</span>
+                              <span class="stat_label">Distance</span>
+                           </div>
+                        </div>
+                        
+                        <ul class="trek_features">
+                           <li><i class="fas fa-check"></i> Highest Peak in MH</li>
+                           <li><i class="fas fa-check"></i> Ladder Climbing</li>
+                           <li><i class="fas fa-check"></i> Temple at Summit</li>
+                        </ul>
+                        
+                        <div class="trek_price">₹1,999 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_trek' trek_id=4 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_trek' trek_id=4 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Trek 5: RAJMACHI -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="beginner overnight" data-difficulty="2" data-duration="2" data-height="825">
+                  <div class="trek_card slide-up" style="animation-delay: 0.4s;">
+                     <div class="trek_img">
+                        <div class="difficulty_badge difficulty_easy">Easy</div>
+                        <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Rajmachi Fort Trek" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523952578875-e6bb18b26645?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+                     </div>
+                     <div class="trek_content">
+                        <h3 class="trek_title">RAJMACHI FORT TREK</h3>
+                        <div class="trek_duration">
+                           <i class="fas fa-calendar-alt"></i> 2 Days - 1 Night
+                        </div>
+                        <p class="trek_description">Perfect for beginners with camping under the stars. Enjoy beautiful sunset and sunrise views from the fort.</p>
+                        
+                        <div class="trek_stats">
+                           <div class="stat_item">
+                              <span class="stat_value">825m</span>
+                              <span class="stat_label">Height</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">4-5 hrs</span>
+                              <span class="stat_label">Trek Time</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">8 km</span>
+                              <span class="stat_label">Distance</span>
+                           </div>
+                        </div>
+                        
+                        <ul class="trek_features">
+                           <li><i class="fas fa-check"></i> Night Camping</li>
+                           <li><i class="fas fa-check"></i> Bonfire & Music</li>
+                           <li><i class="fas fa-check"></i> Beginner Friendly</li>
+                        </ul>
+                        
+                        <div class="trek_price">₹2,499 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_trek' trek_id=5 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_trek' trek_id=5 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Trek 6: LOHAGAD -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="beginner oneday" data-difficulty="1" data-duration="1" data-height="1033">
+                  <div class="trek_card slide-up" style="animation-delay: 0.5s;">
+                     <div class="trek_img">
+                        <div class="difficulty_badge difficulty_easy">Easy</div>
+                        <img src="https://images.unsplash.com/photo-1536152471326-642d94666fd6?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Lohagad Fort Trek" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+                     </div>
+                     <div class="trek_content">
+                        <h3 class="trek_title">LOHAGAD FORT TREK</h3>
+                        <div class="trek_duration">
+                           <i class="fas fa-calendar-alt"></i> 1 Day Return
+                        </div>
+                        <p class="trek_description">Historic fort with beautiful architecture and easy trail. Perfect for first-time trekkers and history enthusiasts.</p>
+                        
+                        <div class="trek_stats">
+                           <div class="stat_item">
+                              <span class="stat_value">1,033m</span>
+                              <span class="stat_label">Height</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">3-4 hrs</span>
+                              <span class="stat_label">Trek Time</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">5 km</span>
+                              <span class="stat_label">Distance</span>
+                           </div>
+                        </div>
+                        
+                        <ul class="trek_features">
+                           <li><i class="fas fa-check"></i> Historic Fort</li>
+                           <li><i class="fas fa-check"></i> Scenic Views</li>
+                           <li><i class="fas fa-check"></i> Family Friendly</li>
+                        </ul>
+                        
+                        <div class="trek_price">₹1,299 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_trek' trek_id=6 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_trek' trek_id=6 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Trek 7: TORNA -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="advanced overnight" data-difficulty="4" data-duration="2" data-height="1405">
+                  <div class="trek_card slide-up" style="animation-delay: 0.6s;">
+                     <div class="trek_img">
+                        <div class="difficulty_badge difficulty_hard">Hard</div>
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Torna Fort Trek" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+                     </div>
+                     <div class="trek_content">
+                        <h3 class="trek_title">TORNA FORT TREK</h3>
+                        <div class="trek_duration">
+                           <i class="fas fa-calendar-alt"></i> 2 Days - 1 Night
+                        </div>
+                        <p class="trek_description">One of the toughest treks in Sahyadri with steep climbs and technical sections. For experienced trekkers only.</p>
+                        
+                        <div class="trek_stats">
+                           <div class="stat_item">
+                              <span class="stat_value">1,405m</span>
+                              <span class="stat_label">Height</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">9-10 hrs</span>
+                              <span class="stat_label">Trek Time</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">18 km</span>
+                              <span class="stat_label">Distance</span>
+                           </div>
+                        </div>
+                        
+                        <ul class="trek_features">
+                           <li><i class="fas fa-check"></i> Technical Climbing</li>
+                           <li><i class="fas fa-check"></i> Rock Patches</li>
+                           <li><i class="fas fa-check"></i> Expert Guides</li>
+                        </ul>
+                        
+                        <div class="trek_price">₹4,499 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_trek' trek_id=7 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_trek' trek_id=7 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Trek 8: RATANGAD -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="intermediate overnight" data-difficulty="3" data-duration="2" data-height="1295">
+                  <div class="trek_card slide-up" style="animation-delay: 0.7s;">
+                     <div class="trek_img">
+                        <div class="difficulty_badge difficulty_medium">Medium</div>
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Ratangad Fort Trek" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1536152471326-642d94666fd6?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+                     </div>
+                     <div class="trek_content">
+                        <h3 class="trek_title">RATANGAD FORT TREK</h3>
+                        <div class="trek_duration">
+                           <i class="fas fa-calendar-alt"></i> 2 Days - 1 Night
+                        </div>
+                        <p class="trek_description">Fortress in the sky with natural rock peak and cave. Known for its needle hole and amazing sunset views.</p>
+                        
+                        <div class="trek_stats">
+                           <div class="stat_item">
+                              <span class="stat_value">1,295m</span>
+                              <span class="stat_label">Height</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">6-7 hrs</span>
+                              <span class="stat_label">Trek Time</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">13 km</span>
+                              <span class="stat_label">Distance</span>
+                           </div>
+                        </div>
+                        
+                        <ul class="trek_features">
+                           <li><i class="fas fa-check"></i> Natural Rock Arch</li>
+                           <li><i class="fas fa-check"></i> Cave Stay Option</li>
+                           <li><i class="fas fa-check"></i> Stunning Views</li>
+                        </ul>
+                        
+                        <div class="trek_price">₹3,299 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_trek' trek_id=8 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_trek' trek_id=8 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Additional Trek 9: SINHAGAD -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="beginner oneday" data-difficulty="1" data-duration="1" data-height="950">
+                  <div class="trek_card slide-up">
+                     <div class="trek_img">
+                        <div class="difficulty_badge difficulty_easy">Easy</div>
+                        <img src="https://images.unsplash.com/photo-1523952578875-e6bb18b26645?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Sinhagad Trek" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1536152471326-642d94666fd6?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+                     </div>
+                     <div class="trek_content">
+                        <h3 class="trek_title">SINHAGAD TREK</h3>
+                        <div class="trek_duration">
+                           <i class="fas fa-calendar-alt"></i> 1 Day
+                        </div>
+                        <p class="trek_description">Historic fort with easy trail and amazing views. Perfect for family outings.</p>
+                        
+                        <div class="trek_stats">
+                           <div class="stat_item">
+                              <span class="stat_value">950m</span>
+                              <span class="stat_label">Height</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">3-4 hrs</span>
+                              <span class="stat_label">Trek Time</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">6 km</span>
+                              <span class="stat_label">Distance</span>
+                           </div>
+                        </div>
+                        
+                        <ul class="trek_features">
+                           <li><i class="fas fa-check"></i> Historic Significance</li>
+                           <li><i class="fas fa-check"></i> Easy Trail</li>
+                           <li><i class="fas fa-check"></i> Family Friendly</li>
+                        </ul>
+                        
+                        <div class="trek_price">₹1,199 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_trek' trek_id=9 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_trek' trek_id=9 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Additional Trek 10: PRABALGAD -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="intermediate overnight" data-difficulty="3" data-duration="2" data-height="1250">
+                  <div class="trek_card slide-up">
+                     <div class="trek_img">
+                        <div class="difficulty_badge difficulty_medium">Medium</div>
+                        <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Prabalgad Trek" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+                     </div>
+                     <div class="trek_content">
+                        <h3 class="trek_title">PRABALGAD TREK</h3>
+                        <div class="trek_duration">
+                           <i class="fas fa-calendar-alt"></i> 2 Days - 1 Night
+                        </div>
+                        <p class="trek_description">Challenging trek with rock climbing sections and panoramic views.</p>
+                        
+                        <div class="trek_stats">
+                           <div class="stat_item">
+                              <span class="stat_value">1,250m</span>
+                              <span class="stat_label">Height</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">5-6 hrs</span>
+                              <span class="stat_label">Trek Time</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">10 km</span>
+                              <span class="stat_label">Distance</span>
+                           </div>
+                        </div>
+                        
+                        <ul class="trek_features">
+                           <li><i class="fas fa-check"></i> Rock Climbing</li>
+                           <li><i class="fas fa-check"></i> Panoramic Views</li>
+                           <li><i class="fas fa-check"></i> Expert Guides</li>
+                        </ul>
+                        
+                        <div class="trek_price">₹2,999 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_trek' trek_id=10 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_trek' trek_id=10 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Additional Trek 11: RAJURAI -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="advanced oneday" data-difficulty="4" data-duration="1" data-height="1550">
+                  <div class="trek_card slide-up">
+                     <div class="trek_img">
+                        <div class="difficulty_badge difficulty_hard">Hard</div>
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Rajurai Trek" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+                     </div>
+                     <div class="trek_content">
+                        <h3 class="trek_title">RAJURAI TREK</h3>
+                        <div class="trek_duration">
+                           <i class="fas fa-calendar-alt"></i> 1 Day
+                        </div>
+                        <p class="trek_description">Technical trek with steep climbs for adventure seekers.</p>
+                        
+                        <div class="trek_stats">
+                           <div class="stat_item">
+                              <span class="stat_value">1,550m</span>
+                              <span class="stat_label">Height</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">7-8 hrs</span>
+                              <span class="stat_label">Trek Time</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">14 km</span>
+                              <span class="stat_label">Distance</span>
+                           </div>
+                        </div>
+                        
+                        <ul class="trek_features">
+                           <li><i class="fas fa-check"></i> Adventure Challenge</li>
+                           <li><i class="fas fa-check"></i> Steep Climbs</li>
+                           <li><i class="fas fa-check"></i> Technical Sections</li>
+                        </ul>
+                        
+                        <div class="trek_price">₹3,799 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_trek' trek_id=11 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_trek' trek_id=11 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Additional Trek 12: KORIGAD -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="intermediate overnight" data-difficulty="2" data-duration="2" data-height="1100">
+                  <div class="trek_card slide-up">
+                     <div class="trek_img">
+                        <div class="difficulty_badge difficulty_medium">Medium</div>
+                        <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Korigad Trek" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523952578875-e6bb18b26645?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+                     </div>
+                     <div class="trek_content">
+                        <h3 class="trek_title">KORIGAD TREK</h3>
+                        <div class="trek_duration">
+                           <i class="fas fa-calendar-alt"></i> 2 Days - 1 Night
+                        </div>
+                        <p class="trek_description">Beautiful fort with lake views and camping options.</p>
+                        
+                        <div class="trek_stats">
+                           <div class="stat_item">
+                              <span class="stat_value">1,100m</span>
+                              <span class="stat_label">Height</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">4-5 hrs</span>
+                              <span class="stat_label">Trek Time</span>
+                           </div>
+                           <div class="stat_item">
+                              <span class="stat_value">8 km</span>
+                              <span class="stat_label">Distance</span>
+                           </div>
+                        </div>
+                        
+                        <ul class="trek_features">
+                           <li><i class="fas fa-check"></i> Lake View</li>
+                           <li><i class="fas fa-check"></i> Camping Available</li>
+                           <li><i class="fas fa-check"></i> Scenic Beauty</li>
+                        </ul>
+                        
+                        <div class="trek_price">₹2,199 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_trek' trek_id=12 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_trek' trek_id=12 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            
+            <!-- No Results Message -->
+            <div class="row">
+               <div class="col-md-12 text-center">
+                  <div id="noResults" style="display: none; padding: 40px;">
+                     <i class="fas fa-mountain fa-3x mb-3" style="color: #ccc;"></i>
+                     <h3 style="color: #666;">No treks found</h3>
+                     <p>Try adjusting your search or filter to find what you're looking for.</p>
+                  </div>
+               </div>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination_section">
+               <nav aria-label="Trek pagination">
+                  <ul class="pagination justify-content-center">
+                     <li class="page-item disabled"><a class="page-link" href="#" tabindex="-1">Previous</a></li>
+                     <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                     <li class="page-item"><a class="page-link" href="#">2</a></li>
+                     <li class="page-item"><a class="page-link" href="#">3</a></li>
+                     <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                  </ul>
+               </nav>
+            </div>
+         </div>
+      </div>
+      
+      <!-- Safety & Preparation Section -->
+      <div class="safety_section">
+         <div class="container">
+            <div class="row">
+               <div class="col-md-12 text-center mb-5">
+                  <h2 style="font-size: 36px; margin-bottom: 20px;">Trek Safety & Preparation</h2>
+                  <p style="font-size: 18px; opacity: 0.9;">Your safety is our top priority. Here's what we provide:</p>
+               </div>
+            </div>
+            <div class="row">
+               <div class="col-md-3 mb-4">
+                  <div class="safety_item slide-up">
+                     <i class="fas fa-user-shield safety_icon"></i>
+                     <h4 class="safety_title">Certified Guides</h4>
+                     <p>All our guides are certified in wilderness first aid and have extensive local knowledge.</p>
+                  </div>
+               </div>
+               <div class="col-md-3 mb-4">
+                  <div class="safety_item slide-up" style="animation-delay: 0.1s;">
+                     <i class="fas fa-first-aid safety_icon"></i>
+                     <h4 class="safety_title">First Aid</h4>
+                     <p>Comprehensive first aid kits and emergency protocols on every trek.</p>
+                  </div>
+               </div>
+               <div class="col-md-3 mb-4">
+                  <div class="safety_item slide-up" style="animation-delay: 0.2s;">
+                     <i class="fa fa-comments safety_icon"></i>
+                     <h4 class="safety_title">Communication</h4>
+                     <p>Satellite phones and walkie-talkies for constant communication in remote areas.</p>
+                  </div>
+               </div>
+               <div class="col-md-3 mb-4">
+                  <div class="safety_item slide-up" style="animation-delay: 0.3s;">
+                     <i class="fas fa-utensils safety_icon"></i>
+                     <h4 class="safety_title">Food & Water</h4>
+                     <p>Nutritious meals and ample water supply provided on all treks.</p>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      
+      <!-- Gear Checklist -->
+      <div class="gear_section">
+         <div class="container">
+            <div class="row">
+               <div class="col-md-12 text-center mb-5">
+                  <h2 style="color: #1e3c72; margin-bottom: 10px;">Essential Trekking Gear</h2>
+                  <p class="text-muted">What to bring for your trekking adventure</p>
+               </div>
+            </div>
+            <div class="row">
+               <div class="col-md-3 mb-4">
+                  <div class="gear_item slide-up">
+                     <i class="fas fa-hiking gear_icon"></i>
+                     <h4 style="color: #1e3c72;">Trekking Shoes</h4>
+                     <p>Good quality waterproof shoes with ankle support</p>
+                  </div>
+               </div>
+               <div class="col-md-3 mb-4">
+                  <div class="gear_item slide-up" style="animation-delay: 0.1s;">
+                     <i class="fas fa-tshirt gear_icon"></i>
+                     <h4 style="color: #1e3c72;">Appropriate Clothing</h4>
+                     <p>Quick-dry clothes, warm layers, and rain jacket</p>
+                  </div>
+               </div>
+               <div class="col-md-3 mb-4">
+                  <div class="gear_item slide-up" style="animation-delay: 0.2s;">
+                     <i class="fas fa-sun gear_icon"></i>
+                     <h4 style="color: #1e3c72;">Sun Protection</h4>
+                     <p>Sunscreen, sunglasses, and hat for sun protection</p>
+                  </div>
+               </div>
+               <div class="col-md-3 mb-4">
+                  <div class="gear_item slide-up" style="animation-delay: 0.3s;">
+                     <i class="fas fa-bottle-water gear_icon"></i>
+                     <h4 style="color: #1e3c72;">Hydration</h4>
+                     <p>2-3 liters of water and energy snacks</p>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      
+      <!-- Javascript files-->
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+      
+      <!-- Custom JavaScript -->
+      <script>
+         document.addEventListener('DOMContentLoaded', function() {
+             // Fix for broken images
+             document.querySelectorAll('.trek_img img').forEach(img => {
+                 img.onerror = function() {
+                     // Set a fallback image if the original fails to load
+                     if (!this.dataset.fallbackSet) {
+                         this.src = 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                         this.dataset.fallbackSet = 'true';
+                     }
+                 };
+             });
+             
+             // Email subscription handler
+             const subscribeBtn = document.getElementById('subscribeBtn');
+             const emailInput = document.querySelector('.update_mail');
+             
+             if (subscribeBtn && emailInput) {
+                 subscribeBtn.addEventListener('click', function(e) {
+                     e.preventDefault();
+                     const email = emailInput.value.trim();
+                     
+                     if (!email) {
+                         alert('Please enter your email address');
+                         emailInput.focus();
+                         return;
+                     }
+                     
+                     // Basic email validation
+                     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                     if (!emailRegex.test(email)) {
+                         alert('Please enter a valid email address (e.g., user@example.com)');
+                         emailInput.focus();
+                         return;
+                     }
+                     
+                     // Show success message
+                     alert('Thank you for subscribing! We\'ll send trek updates to: ' + email);
+                     emailInput.value = '';
+                 });
+             }
+             
+             // Trek Search and Filter functionality
+             const trekSearch = document.getElementById('trekSearch');
+             const trekSort = document.getElementById('trekSort');
+             const categoryFilter = document.getElementById('categoryFilter');
+             const treksContainer = document.getElementById('treksContainer');
+             const noResults = document.getElementById('noResults');
+             const trekCards = document.querySelectorAll('.trek_card');
+             
+             let activeCategory = 'all';
+             
+             // Category filter
+             if (categoryFilter) {
+                 categoryFilter.addEventListener('click', function(e) {
+                     if (e.target.classList.contains('category_btn')) {
+                         // Update active button
+                         document.querySelectorAll('.category_btn').forEach(btn => {
+                             btn.classList.remove('active');
+                         });
+                         e.target.classList.add('active');
+                         
+                         activeCategory = e.target.getAttribute('data-category');
+                         filterTreks();
+                     }
+                 });
+             }
+             
+             // Search functionality
+             if (trekSearch) {
+                 trekSearch.addEventListener('input', function() {
+                     filterTreks();
+                 });
+             }
+             
+             // Sort functionality
+             if (trekSort) {
+                 trekSort.addEventListener('change', function() {
+                     sortTreks();
+                 });
+             }
+             
+             function filterTreks() {
+                 const searchTerm = trekSearch ? trekSearch.value.toLowerCase() : '';
+                 let visibleCount = 0;
+                 
+                 document.querySelectorAll('.col-lg-3.col-md-6.mb-4').forEach(parent => {
+                     const title = parent.querySelector('.trek_title').textContent.toLowerCase();
+                     const description = parent.querySelector('.trek_description').textContent.toLowerCase();
+                     const category = parent.getAttribute('data-category');
+                     
+                     const matchesSearch = !searchTerm || 
+                                         title.includes(searchTerm) || 
+                                         description.includes(searchTerm);
+                     
+                     const matchesCategory = activeCategory === 'all' || 
+                                           category.includes(activeCategory);
+                     
+                     if (matchesSearch && matchesCategory) {
+                         parent.style.display = 'block';
+                         visibleCount++;
+                     } else {
+                         parent.style.display = 'none';
+                     }
+                 });
+                 
+                 // Show/hide no results message
+                 if (noResults) {
+                     if (visibleCount === 0) {
+                         noResults.style.display = 'block';
+                     } else {
+                         noResults.style.display = 'none';
+                     }
+                 }
+                 
+                 // Sort after filtering
+                 sortTreks();
+             }
+             
+             function sortTreks() {
+                 const sortValue = trekSort ? trekSort.value : '';
+                 const container = treksContainer;
+                 const cards = Array.from(container.querySelectorAll('.col-lg-3.col-md-6.mb-4'));
+                 
+                 cards.sort((a, b) => {
+                     const aDifficulty = parseInt(a.getAttribute('data-difficulty'));
+                     const bDifficulty = parseInt(b.getAttribute('data-difficulty'));
+                     const aDuration = parseInt(a.getAttribute('data-duration'));
+                     const bDuration = parseInt(b.getAttribute('data-duration'));
+                     const aHeight = parseInt(a.getAttribute('data-height'));
+                     const bHeight = parseInt(b.getAttribute('data-height'));
+                     
+                     switch(sortValue) {
+                         case 'difficulty_asc':
+                             return aDifficulty - bDifficulty;
+                         case 'difficulty_desc':
+                             return bDifficulty - aDifficulty;
+                         case 'duration_asc':
+                             return aDuration - bDuration;
+                         case 'duration_desc':
+                             return bDuration - aDuration;
+                         case 'height_asc':
+                             return aHeight - bHeight;
+                         case 'height_desc':
+                             return bHeight - aHeight;
+                         default:
+                             return 0;
+                     }
+                 });
+                 
+                 // Reorder cards in container
+                 cards.forEach(card => {
+                     container.appendChild(card);
+                 });
+             }
+             
+             // Booking confirmation for logged in users
+             const bookButtons = document.querySelectorAll('.read_bt a[href*="book_trek"]');
+             bookButtons.forEach(button => {
+                 button.addEventListener('click', function(e) {
+                     // Only show confirmation if user is logged in (for Book Now buttons)
+                     if (this.textContent === 'Book Now' || this.textContent.includes('Book Now')) {
+                         e.preventDefault();
+                         const url = this.getAttribute('href');
+                         if (confirm('Are you sure you want to book this trek?')) {
+                             window.location.href = url;
+                         }
+                     }
+                 });
+             });
+             
+             // Animation on scroll
+             const observerOptions = {
+                 threshold: 0.1,
+                 rootMargin: '0px 0px -50px 0px'
+             };
+             
+             const observer = new IntersectionObserver((entries) => {
+                 entries.forEach(entry => {
+                     if (entry.isIntersecting) {
+                         entry.target.classList.add('animated');
+                     }
+                 });
+             }, observerOptions);
+             
+             // Observe all animated elements
+             document.querySelectorAll('.slide-up, .fade-in').forEach(element => {
+                 observer.observe(element);
+             });
+             
+             // Initialize filtering
+             filterTreks();
+         });
+      </script>
+   </body>
+</html>
+{% endblock %}

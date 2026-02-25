@@ -1,0 +1,1392 @@
+{% extends "navbar.html" %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <!-- basic -->
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <!-- site metas -->
+      <title>Tours - Sahyadri Tours and Adventure</title>
+      <meta name="keywords" content="Sahyadri tours, adventure tours, travel packages, Western Ghats tours">
+      <meta name="description" content="Explore our exclusive tour packages to amazing destinations across India and beyond">
+      <meta name="author" content="Sahyadri Tours">
+      
+      <!-- Bootstrap CSS -->
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" rel="stylesheet">
+      
+      <!-- Font Awesome -->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+      
+      <!-- Google Fonts -->
+      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+      
+      <!-- Embedded CSS -->
+      <style>
+         /* Global Styles */
+         * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+         }
+         
+         body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+         }
+         
+         .layout_padding {
+            padding: 60px 0;
+         }
+         
+         .margin_top90 {
+            margin-top: 90px;
+         }
+         
+         .padding_left_10 {
+            padding-left: 10px;
+         }
+         
+         /* Page Header */
+         .page_header {
+            background: linear-gradient(rgba(30, 60, 114, 0.9), rgba(42, 82, 152, 0.9)), url('https://images.pexels.com/photos/672358/pexels-photo-672358.jpeg?auto=compress&cs=tinysrgb&w=1920');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 60px;
+         }
+         
+         .page_header h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+         }
+         
+         .page_header p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+            color: rgba(255,255,255,0.9);
+         }
+         
+         /* Tours Section */
+         .tours_section {
+            background: linear-gradient(to bottom, #ffffff 0%, #f1f8ff 100%);
+         }
+         
+         .tour_card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            height: 100%;
+         }
+         
+         .tour_card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+         }
+         
+         .tour_img {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+         }
+         
+         .tour_img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+         }
+         
+         .tour_card:hover .tour_img img {
+            transform: scale(1.1);
+         }
+         
+         .tour_badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+         }
+         
+         .tour_content {
+            padding: 25px;
+         }
+         
+         .tour_title {
+            color: #1e3c72;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            min-height: 54px;
+         }
+         
+         .tour_duration {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+         }
+         
+         .tour_duration i {
+            color: #ffd700;
+         }
+         
+         .tour_description {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            min-height: 84px;
+         }
+         
+         .tour_features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+         }
+         
+         .tour_features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #555;
+         }
+         
+         .tour_features i {
+            color: #28a745;
+            width: 16px;
+         }
+         
+         .tour_price {
+            color: #1e3c72;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 20px;
+         }
+         
+         .tour_price span {
+            font-size: 14px;
+            color: #888;
+            font-weight: normal;
+         }
+         
+         .read_bt {
+            text-align: center;
+         }
+         
+         .read_bt a {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #1e3c72;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid #1e3c72;
+            width: 100%;
+            text-align: center;
+         }
+         
+         .read_bt a:hover {
+            background: transparent;
+            color: #1e3c72;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(30, 60, 114, 0.2);
+         }
+         
+         .read_bt a.login-btn {
+            background: #28a745;
+            border-color: #28a745;
+         }
+         
+         .read_bt a.login-btn:hover {
+            background: transparent;
+            color: #28a745;
+         }
+         
+         /* Tour Categories */
+         .categories_section {
+            background: #f8f9fa;
+            padding: 40px 0;
+            margin-bottom: 60px;
+         }
+         
+         .category_filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+         }
+         
+         .category_btn {
+            padding: 10px 25px;
+            background: white;
+            border: 2px solid #1e3c72;
+            color: #1e3c72;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+         }
+         
+         .category_btn:hover, .category_btn.active {
+            background: #1e3c72;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 60, 114, 0.2);
+         }
+         
+         /* Search & Filter */
+         .search_section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+         }
+         
+         .search_input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+         }
+         
+         .search_input:focus {
+            outline: none;
+            border-color: #1e3c72;
+            box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
+         }
+         
+         /* Why Choose Us Section */
+         .why_choose_section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 80px 0;
+            margin: 80px 0;
+            border-radius: 20px;
+         }
+         
+         .why_item {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            height: 100%;
+            transition: all 0.3s ease;
+         }
+         
+         .why_item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+         }
+         
+         .why_icon {
+            font-size: 48px;
+            color: #ffd700;
+            margin-bottom: 20px;
+            display: block;
+         }
+         
+         .why_title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+         }
+         
+         /* Footer Styles */
+         .footer_section {
+            background: #1e3c72;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+         }
+         
+         .footer_social_icon ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            padding: 0;
+            margin-bottom: 20px;
+         }
+         
+         .footer_social_icon li {
+            margin: 0 15px;
+         }
+         
+         .footer_social_icon a {
+            color: white;
+            font-size: 24px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            text-align: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+         }
+         
+         .footer_social_icon a:hover {
+            background: #ffd700;
+            color: #1e3c72;
+            transform: translateY(-5px) rotate(360deg);
+         }
+         
+         .location_text ul {
+            list-style: none;
+            padding: 0;
+            text-align: center;
+            margin-bottom: 30px;
+         }
+         
+         .location_text li {
+            display: inline-block;
+            margin: 0 20px;
+         }
+         
+         .location_text a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s ease;
+         }
+         
+         .location_text a:hover {
+            color: #ffd700;
+         }
+         
+         .form-group {
+            max-width: 500px;
+            margin: 0 auto 30px;
+            position: relative;
+         }
+         
+         .update_mail {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            resize: vertical;
+            min-height: 100px;
+         }
+         
+         .update_mail:focus {
+            outline: none;
+            border-color: #ffd700;
+            background: rgba(255,255,255,0.2);
+         }
+         
+         .update_mail::placeholder {
+            color: rgba(255,255,255,0.7);
+         }
+         
+         .subscribe_bt {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+         }
+         
+         .subscribe_bt a {
+            color: white;
+            background: #28a745;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+         }
+         
+         .subscribe_bt a:hover {
+            background: #218838;
+            transform: rotate(90deg);
+         }
+         
+         /* Copyright Section */
+         .copyright_section {
+            background: #0d1c3d;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+         }
+         
+         .copyright_text {
+            margin: 0;
+            font-size: 14px;
+         }
+         
+         .copyright_text a {
+            color: #ffd700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+         }
+         
+         .copyright_text a:hover {
+            color: white;
+            text-decoration: underline;
+         }
+         
+         /* Animation Classes */
+         .fade-in {
+            animation: fadeIn 1s ease-in;
+         }
+         
+         @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+         }
+         
+         .slide-up {
+            animation: slideUp 0.8s ease-out;
+         }
+         
+         @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+         }
+         
+         /* Pagination */
+         .pagination_section {
+            margin-top: 60px;
+            text-align: center;
+         }
+         
+         .pagination {
+            display: inline-flex;
+            gap: 10px;
+         }
+         
+         .page-item .page-link {
+            color: #1e3c72;
+            border: 2px solid #1e3c72;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+         }
+         
+         .page-item.active .page-link,
+         .page-item .page-link:hover {
+            background: #1e3c72;
+            color: white;
+            border-color: #1e3c72;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 60, 114, 0.2);
+         }
+         
+         /* Responsive Design */
+         @media (max-width: 768px) {
+            .page_header h1 {
+               font-size: 36px;
+            }
+            
+            .page_header p {
+               font-size: 18px;
+            }
+            
+            .tour_title {
+               font-size: 20px;
+               min-height: auto;
+            }
+            
+            .tour_description {
+               min-height: auto;
+            }
+            
+            .category_filter {
+               gap: 10px;
+            }
+            
+            .category_btn {
+               padding: 8px 20px;
+               font-size: 14px;
+            }
+            
+            .location_text li {
+               display: block;
+               margin: 10px 0;
+            }
+            
+            .footer_social_icon li {
+               margin: 0 10px;
+            }
+         }
+         
+         @media (max-width: 576px) {
+            .page_header {
+               padding: 60px 0;
+            }
+            
+            .page_header h1 {
+               font-size: 28px;
+            }
+            
+            .page_header p {
+               font-size: 16px;
+            }
+            
+            .layout_padding {
+               padding: 40px 0;
+            }
+            
+            .tour_content {
+               padding: 20px;
+            }
+         }
+         
+         /* Loading Animation */
+         .loading {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(30, 60, 114, 0.3);
+            border-radius: 50%;
+            border-top-color: #1e3c72;
+            animation: spin 1s ease-in-out infinite;
+         }
+         
+         @keyframes spin {
+            to { transform: rotate(360deg); }
+         }
+         
+         /* Fix for broken images */
+         .tour_img img {
+            background-color: #f5f5f5;
+         }
+         
+         .tour_img img[src*="2564688"] {
+            background: linear-gradient(45deg, #1e3c72, #2a5298);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+         }
+         
+         .tour_img img:after {
+            content: "Image Loading...";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+         }
+      </style>
+   </head>
+   <body>
+      
+      <!-- Page Header -->
+      <div class="page_header slide-up">
+         <div class="container">
+            <h1>Our Tour Packages</h1>
+            <p>Explore amazing destinations with our carefully curated tour packages. From cultural experiences to adventure trips, we have something for every traveler.</p>
+         </div>
+      </div>
+      
+      <!-- Search & Filter Section -->
+      <div class="container">
+         <div class="search_section slide-up">
+            <div class="row">
+               <div class="col-md-8 mb-3">
+                  <input type="text" class="search_input" id="tourSearch" placeholder="Search tours by destination, duration, or keyword...">
+               </div>
+               <div class="col-md-4 mb-3">
+                  <select class="search_input" id="tourSort">
+                     <option value="">Sort by: Recommended</option>
+                     <option value="price_asc">Price: Low to High</option>
+                     <option value="price_desc">Price: High to Low</option>
+                     <option value="duration_asc">Duration: Short to Long</option>
+                     <option value="duration_desc">Duration: Long to Short</option>
+                  </select>
+               </div>
+            </div>
+         </div>
+         
+         <!-- Tour Categories -->
+         <div class="categories_section slide-up" style="animation-delay: 0.2s;">
+            <div class="container">
+               <div class="category_filter" id="categoryFilter">
+                  <button class="category_btn active" data-category="all">All Tours</button>
+                  <button class="category_btn" data-category="domestic">Domestic</button>
+                  <button class="category_btn" data-category="international">International</button>
+                  <button class="category_btn" data-category="adventure">Adventure</button>
+                  <button class="category_btn" data-category="cultural">Cultural</button>
+                  <button class="category_btn" data-category="beach">Beach</button>
+               </div>
+            </div>
+         </div>
+      </div>
+      
+      <!-- Tours Section -->
+      <div class="tours_section layout_padding">
+         <div class="container-fluid">
+            <div class="row" id="toursContainer">
+               <!-- Static Tours 1-8 -->
+               <!-- Tour 1: HAMPI - BADAMI -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="domestic cultural" data-price="24999" data-duration="5">
+                  <div class="tour_card slide-up">
+                     <div class="tour_img">
+                        <div class="tour_badge">Popular</div>
+                        <img src="https://images.pexels.com/photos/3293148/pexels-photo-3293148.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Hampi Badami Heritage Tour" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1526786220381-1d21eedf92bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+                     </div>
+                     <div class="tour_content">
+                        <h3 class="tour_title">HAMPI - BADAMI Heritage Tour</h3>
+                        <div class="tour_duration">
+                           <i class="fas fa-calendar-alt"></i> 5 Days - 4 Nights
+                        </div>
+                        <p class="tour_description">Explore the ancient ruins and temples of Hampi and Badami. A perfect blend of history, architecture, and culture.</p>
+                        <ul class="tour_features">
+                           <li><i class="fas fa-check"></i> Guided Temple Tours</li>
+                           <li><i class="fas fa-check"></i> Heritage Walk</li>
+                           <li><i class="fas fa-check"></i> Local Cuisine</li>
+                        </ul>
+                        <div class="tour_price">₹24,999 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_tour' tour_id=1 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_tour' tour_id=1 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Tour 2: KERALA -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="domestic beach" data-price="32999" data-duration="6">
+                  <div class="tour_card slide-up" style="animation-delay: 0.1s;">
+                     <div class="tour_img">
+                        <div class="tour_badge" style="background: #28a745;">New</div>
+                        <img src="https://images.pexels.com/photos/210474/pexels-photo-210474.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Kerala Backwaters & Beaches" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1593693397695-36243b84f70b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+                     </div>
+                     <div class="tour_content">
+                        <h3 class="tour_title">KERALA Backwaters & Beaches</h3>
+                        <div class="tour_duration">
+                           <i class="fas fa-calendar-alt"></i> 6 Days - 5 Nights
+                        </div>
+                        <p class="tour_description">Experience the serene backwaters, beautiful beaches, and rich culture of God's Own Country.</p>
+                        <ul class="tour_features">
+                           <li><i class="fas fa-check"></i> Houseboat Stay</li>
+                           <li><i class="fas fa-check"></i> Ayurvedic Spa</li>
+                           <li><i class="fas fa-check"></i> Kathakali Show</li>
+                        </ul>
+                        <div class="tour_price">₹32,999 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_tour' tour_id=2 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_tour' tour_id=2 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Tour 3: KOKAN -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="domestic beach" data-price="18999" data-duration="4">
+                  <div class="tour_card slide-up" style="animation-delay: 0.2s;">
+                     <div class="tour_img">
+                        <img src="https://images.pexels.com/photos/302549/pexels-photo-302549.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Kokan Coastal Experience" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+                     </div>
+                     <div class="tour_content">
+                        <h3 class="tour_title">KOKAN Coastal Experience</h3>
+                        <div class="tour_duration">
+                           <i class="fas fa-calendar-alt"></i> 4 Days - 3 Nights
+                        </div>
+                        <p class="tour_description">Discover the pristine beaches, forts, and delicious seafood of the Kokan coastline.</p>
+                        <ul class="tour_features">
+                           <li><i class="fas fa-check"></i> Beach Activities</li>
+                           <li><i class="fas fa-check"></i> Fort Visits</li>
+                           <li><i class="fas fa-check"></i> Seafood Dining</li>
+                        </ul>
+                        <div class="tour_price">₹18,999 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_tour' tour_id=3 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_tour' tour_id=3 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Tour 4: RAJASTHAN -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="domestic cultural" data-price="21999" data-duration="4">
+                  <div class="tour_card slide-up" style="animation-delay: 0.3s;">
+                     <div class="tour_img">
+                        <img src="https://images.pexels.com/photos/3581364/pexels-photo-3581364.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Rajasthan Royal Heritage" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1524307875964-4c93d5c97229?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+                     </div>
+                     <div class="tour_content">
+                        <h3 class="tour_title">RAJASTHAN Royal Heritage</h3>
+                        <div class="tour_duration">
+                           <i class="fas fa-calendar-alt"></i> 4 Days - 3 Nights
+                        </div>
+                        <p class="tour_description">Experience the royal palaces, vibrant culture, and desert landscapes of Rajasthan.</p>
+                        <ul class="tour_features">
+                           <li><i class="fas fa-check"></i> Palace Visits</li>
+                           <li><i class="fas fa-check"></i> Cultural Shows</li>
+                           <li><i class="fas fa-check"></i> Camel Safari</li>
+                        </ul>
+                        <div class="tour_price">₹21,999 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_tour' tour_id=4 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_tour' tour_id=4 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Tour 5: DUBAI -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="international" data-price="64999" data-duration="8">
+                  <div class="tour_card slide-up" style="animation-delay: 0.4s;">
+                     <div class="tour_img">
+                        <div class="tour_badge">Luxury</div>
+                        <img src="https://images.pexels.com/photos/3689863/pexels-photo-3689863.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dubai City & Desert" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1512453979798-5ea266f8880c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+                     </div>
+                     <div class="tour_content">
+                        <h3 class="tour_title">DUBAI City & Desert</h3>
+                        <div class="tour_duration">
+                           <i class="fas fa-calendar-alt"></i> 8 Days - 7 Nights
+                        </div>
+                        <p class="tour_description">Experience luxury, adventure, and culture in the dazzling city of Dubai.</p>
+                        <ul class="tour_features">
+                           <li><i class="fas fa-check"></i> Burj Khalifa Visit</li>
+                           <li><i class="fas fa-check"></i> Desert Safari</li>
+                           <li><i class="fas fa-check"></i> Shopping Tour</li>
+                        </ul>
+                        <div class="tour_price">₹64,999 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_tour' tour_id=5 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_tour' tour_id=5 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Tour 6: SINGAPORE -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="international" data-price="58999" data-duration="7">
+                  <div class="tour_card slide-up" style="animation-delay: 0.5s;">
+                     <div class="tour_img">
+                        <img src="https://images.pexels.com/photos/774016/pexels-photo-774016.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Singapore City Tour" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1525625293386-3f8f99389edd?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+                     </div>
+                     <div class="tour_content">
+                        <h3 class="tour_title">SINGAPORE City Tour</h3>
+                        <div class="tour_duration">
+                           <i class="fas fa-calendar-alt"></i> 7 Days - 6 Nights
+                        </div>
+                        <p class="tour_description">Explore the clean, green, and modern city-state of Singapore with its amazing attractions.</p>
+                        <ul class="tour_features">
+                           <li><i class="fas fa-check"></i> Gardens by the Bay</li>
+                           <li><i class="fas fa-check"></i> Sentosa Island</li>
+                           <li><i class="fas fa-check"></i> Universal Studios</li>
+                        </ul>
+                        <div class="tour_price">₹58,999 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_tour' tour_id=6 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_tour' tour_id=6 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Tour 7: SHRI-LANKA -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="international adventure" data-price="42999" data-duration="5">
+                  <div class="tour_card slide-up" style="animation-delay: 0.6s;">
+                     <div class="tour_img">
+                        <img src="https://images.pexels.com/photos/235615/pexels-photo-235615.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Sri Lanka Cultural Tour" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+                     </div>
+                     <div class="tour_content">
+                        <h3 class="tour_title">SHRI-LANKA Cultural Tour</h3>
+                        <div class="tour_duration">
+                           <i class="fas fa-calendar-alt"></i> 5 Days - 4 Nights
+                        </div>
+                        <p class="tour_description">Discover the natural beauty and rich culture of Sri Lanka, the Pearl of the Indian Ocean.</p>
+                        <ul class="tour_features">
+                           <li><i class="fas fa-check"></i> Temple Visits</li>
+                           <li><i class="fas fa-check"></i> Tea Plantations</li>
+                           <li><i class="fas fa-check"></i> Wildlife Safari</li>
+                        </ul>
+                        <div class="tour_price">₹42,999 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_tour' tour_id=7 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_tour' tour_id=7 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Tour 8: NEPAL -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="international adventure" data-price="38999" data-duration="5">
+                  <div class="tour_card slide-up" style="animation-delay: 0.7s;">
+                     <div class="tour_img">
+                        <div class="tour_badge" style="background: #17a2b8;">Adventure</div>
+                        <img src="https://images.pexels.com/photos/356831/pexels-photo-356831.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Nepal Himalayan Adventure" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1528181304800-259b08848526?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+                     </div>
+                     <div class="tour_content">
+                        <h3 class="tour_title">NEPAL Himalayan Adventure</h3>
+                        <div class="tour_duration">
+                           <i class="fas fa-calendar-alt"></i> 5 Days - 4 Nights
+                        </div>
+                        <p class="tour_description">Experience the Himalayas with trekking, cultural visits, and breathtaking mountain views.</p>
+                        <ul class="tour_features">
+                           <li><i class="fas fa-check"></i> Mountain Views</li>
+                           <li><i class="fas fa-check"></i> Cultural Heritage</li>
+                           <li><i class="fas fa-check"></i> Adventure Activities</li>
+                        </ul>
+                        <div class="tour_price">₹38,999 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_tour' tour_id=8 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_tour' tour_id=8 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- More Tours 9-16 -->
+               <!-- Tour 9: GOA -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="domestic beach" data-price="22999" data-duration="4">
+                  <div class="tour_card slide-up">
+                     <div class="tour_img">
+                        <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Goa Beach Holiday">
+                     </div>
+                     <div class="tour_content">
+                        <h3 class="tour_title">GOA Beach Holiday</h3>
+                        <div class="tour_duration">
+                           <i class="fas fa-calendar-alt"></i> 4 Days - 3 Nights
+                        </div>
+                        <p class="tour_description">Experience the best of Goa with our expertly curated tour package.</p>
+                        <ul class="tour_features">
+                           <li><i class="fas fa-check"></i> Beach Activities</li>
+                           <li><i class="fas fa-check"></i> Local Cuisine</li>
+                           <li><i class="fas fa-check"></i> Nightlife</li>
+                        </ul>
+                        <div class="tour_price">₹22,999 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_tour' tour_id=9 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_tour' tour_id=9 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Tour 10: MYSORE -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="domestic cultural" data-price="15999" data-duration="3">
+                  <div class="tour_card slide-up" style="animation-delay: 0.1s;">
+                     <div class="tour_img">
+                        <img src="https://images.unsplash.com/photo-1591271831216-db5a2d5e7b87?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Mysore Palace Tour">
+                     </div>
+                     <div class="tour_content">
+                        <h3 class="tour_title">MYSORE Palace Tour</h3>
+                        <div class="tour_duration">
+                           <i class="fas fa-calendar-alt"></i> 3 Days - 2 Nights
+                        </div>
+                        <p class="tour_description">Experience the best of Mysore with our expertly curated tour package.</p>
+                        <ul class="tour_features">
+                           <li><i class="fas fa-check"></i> Palace Tour</li>
+                           <li><i class="fas fa-check"></i> Cultural Show</li>
+                           <li><i class="fas fa-check"></i> Shopping</li>
+                        </ul>
+                        <div class="tour_price">₹15,999 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_tour' tour_id=10 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_tour' tour_id=10 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Tour 11: MATHERAN -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="domestic adventure" data-price="8999" data-duration="2">
+                  <div class="tour_card slide-up" style="animation-delay: 0.2s;">
+                     <div class="tour_img">
+                        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Matheran Hill Station">
+                     </div>
+                     <div class="tour_content">
+                        <h3 class="tour_title">MATHERAN Hill Station</h3>
+                        <div class="tour_duration">
+                           <i class="fas fa-calendar-alt"></i> 2 Days - 1 Night
+                        </div>
+                        <p class="tour_description">Experience the best of Matheran with our expertly curated tour package.</p>
+                        <ul class="tour_features">
+                           <li><i class="fas fa-check"></i> Nature Walk</li>
+                           <li><i class="fas fa-check"></i> Toy Train Ride</li>
+                           <li><i class="fas fa-check"></i> Sunset Points</li>
+                        </ul>
+                        <div class="tour_price">₹8,999 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_tour' tour_id=11 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_tour' tour_id=11 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Tour 12: LADAKH -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="domestic adventure" data-price="34999" data-duration="7">
+                  <div class="tour_card slide-up" style="animation-delay: 0.3s;">
+                     <div class="tour_img">
+                        <img src="https://images.unsplash.com/photo-1503614472-8c93d56e92ce?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Ladakh Adventure">
+                     </div>
+                     <div class="tour_content">
+                        <h3 class="tour_title">LADAKH Adventure</h3>
+                        <div class="tour_duration">
+                           <i class="fas fa-calendar-alt"></i> 7 Days - 6 Nights
+                        </div>
+                        <p class="tour_description">Experience the best of Ladakh with our expertly curated tour package.</p>
+                        <ul class="tour_features">
+                           <li><i class="fas fa-check"></i> Mountain Trek</li>
+                           <li><i class="fas fa-check"></i> Lakes Visit</li>
+                           <li><i class="fas fa-check"></i> Adventure Sports</li>
+                        </ul>
+                        <div class="tour_price">₹34,999 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_tour' tour_id=12 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_tour' tour_id=12 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Tour 13: THAILAND -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="international cultural" data-price="49999" data-duration="6">
+                  <div class="tour_card slide-up" style="animation-delay: 0.4s;">
+                     <div class="tour_img">
+                        <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Thailand Cultural">
+                     </div>
+                     <div class="tour_content">
+                        <h3 class="tour_title">THAILAND Cultural</h3>
+                        <div class="tour_duration">
+                           <i class="fas fa-calendar-alt"></i> 6 Days - 5 Nights
+                        </div>
+                        <p class="tour_description">Experience the best of Thailand with our expertly curated tour package.</p>
+                        <ul class="tour_features">
+                           <li><i class="fas fa-check"></i> Temple Visits</li>
+                           <li><i class="fas fa-check"></i> Street Food</li>
+                           <li><i class="fas fa-check"></i> Shopping</li>
+                        </ul>
+                        <div class="tour_price">₹49,999 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_tour' tour_id=13 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_tour' tour_id=13 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Tour 14: BALI -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="international beach" data-price="45999" data-duration="5">
+                  <div class="tour_card slide-up" style="animation-delay: 0.5s;">
+                     <div class="tour_img">
+                        <img src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Bali Island">
+                     </div>
+                     <div class="tour_content">
+                        <h3 class="tour_title">BALI Island</h3>
+                        <div class="tour_duration">
+                           <i class="fas fa-calendar-alt"></i> 5 Days - 4 Nights
+                        </div>
+                        <p class="tour_description">Experience the best of Bali with our expertly curated tour package.</p>
+                        <ul class="tour_features">
+                           <li><i class="fas fa-check"></i> Island Hopping</li>
+                           <li><i class="fas fa-check"></i> Water Sports</li>
+                           <li><i class="fas fa-check"></i> Spa Treatment</li>
+                        </ul>
+                        <div class="tour_price">₹45,999 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_tour' tour_id=14 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_tour' tour_id=14 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Tour 15: MALDIVES -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="international luxury" data-price="89999" data-duration="4">
+                  <div class="tour_card slide-up" style="animation-delay: 0.6s;">
+                     <div class="tour_img">
+                        <div class="tour_badge" style="background: #ff6b6b;">Premium</div>
+                        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Maldives Paradise">
+                     </div>
+                     <div class="tour_content">
+                        <h3 class="tour_title">MALDIVES Paradise</h3>
+                        <div class="tour_duration">
+                           <i class="fas fa-calendar-alt"></i> 4 Days - 3 Nights
+                        </div>
+                        <p class="tour_description">Experience the best of Maldives with our expertly curated tour package.</p>
+                        <ul class="tour_features">
+                           <li><i class="fas fa-check"></i> Water Villas</li>
+                           <li><i class="fas fa-check"></i> Snorkeling</li>
+                           <li><i class="fas fa-check"></i> Sunset Cruise</li>
+                        </ul>
+                        <div class="tour_price">₹89,999 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_tour' tour_id=15 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_tour' tour_id=15 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <!-- Tour 16: BHUTAN -->
+               <div class="col-lg-3 col-md-6 mb-4" data-category="international cultural" data-price="31999" data-duration="6">
+                  <div class="tour_card slide-up" style="animation-delay: 0.7s;">
+                     <div class="tour_img">
+                        <img src="https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Bhutan Happiness">
+                     </div>
+                     <div class="tour_content">
+                        <h3 class="tour_title">BHUTAN Happiness</h3>
+                        <div class="tour_duration">
+                           <i class="fas fa-calendar-alt"></i> 6 Days - 5 Nights
+                        </div>
+                        <p class="tour_description">Experience the best of Bhutan with our expertly curated tour package.</p>
+                        <ul class="tour_features">
+                           <li><i class="fas fa-check"></i> Monastery Tour</li>
+                           <li><i class="fas fa-check"></i> Cultural Experience</li>
+                           <li><i class="fas fa-check"></i> Hiking</li>
+                        </ul>
+                        <div class="tour_price">₹31,999 <span>per person</span></div>
+                        <div class="read_bt">
+                           {% if user.is_authenticated %}
+                              <a href="{% url 'book_tour' tour_id=16 %}">Book Now</a>
+                           {% else %}
+                              <a href="{% url 'login' %}?next={% url 'book_tour' tour_id=16 %}" class="login-btn">Login to Book</a>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            
+            <!-- No Results Message -->
+            <div class="row">
+               <div class="col-md-12 text-center">
+                  <div id="noResults" style="display: none; padding: 40px;">
+                     <i class="fas fa-search fa-3x mb-3" style="color: #ccc;"></i>
+                     <h3 style="color: #666;">No tours found</h3>
+                     <p>Try adjusting your search or filter to find what you're looking for.</p>
+                  </div>
+               </div>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination_section">
+               <nav aria-label="Tour pagination">
+                  <ul class="pagination justify-content-center">
+                     <li class="page-item disabled"><a class="page-link" href="#" tabindex="-1">Previous</a></li>
+                     <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                     <li class="page-item"><a class="page-link" href="#">2</a></li>
+                     <li class="page-item"><a class="page-link" href="#">3</a></li>
+                     <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                  </ul>
+               </nav>
+            </div>
+         </div>
+      </div>
+      
+      <!-- Why Choose Us Section -->
+      <div class="why_choose_section">
+         <div class="container">
+            <div class="row">
+               <div class="col-md-12 text-center mb-5">
+                  <h2 style="font-size: 36px; margin-bottom: 20px;">Why Choose Our Tours?</h2>
+                  <p style="font-size: 18px; opacity: 0.9;">We provide the best travel experiences with attention to every detail</p>
+               </div>
+            </div>
+            <div class="row">
+               <div class="col-md-3 mb-4">
+                  <div class="why_item slide-up">
+                     <i class="fas fa-shield-alt why_icon"></i>
+                     <h4 class="why_title">Safe & Secure</h4>
+                     <p>Your safety is our top priority with certified guides and reliable partners.</p>
+                  </div>
+               </div>
+               <div class="col-md-3 mb-4">
+                  <div class="why_item slide-up" style="animation-delay: 0.1s;">
+                     <i class="fas fa-rupee-sign why_icon"></i>
+                     <h4 class="why_title">Best Price</h4>
+                     <p>Get the best value for money with our competitive pricing and inclusions.</p>
+                  </div>
+               </div>
+               <div class="col-md-3 mb-4">
+                  <div class="why_item slide-up" style="animation-delay: 0.2s;">
+                     <i class="fas fa-headset why_icon"></i>
+                     <h4 class="why_title">24/7 Support</h4>
+                     <p>Round-the-clock customer support before, during, and after your tour.</p>
+                  </div>
+               </div>
+               <div class="col-md-3 mb-4">
+                  <div class="why_item slide-up" style="animation-delay: 0.3s;">
+                     <i class="fas fa-award why_icon"></i>
+                     <h4 class="why_title">Expert Guides</h4>
+                     <p>Local experts who know the destinations inside out for authentic experiences.</p>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      
+      <!-- Javascript files-->
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+      
+      <!-- Custom JavaScript -->
+      <script>
+         document.addEventListener('DOMContentLoaded', function() {
+             // Fix for broken images
+             document.querySelectorAll('.tour_img img').forEach(img => {
+                 img.onerror = function() {
+                     // Set a fallback image if the original fails to load
+                     if (!this.dataset.fallbackSet) {
+                         this.src = 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                         this.dataset.fallbackSet = 'true';
+                     }
+                 };
+             });
+             
+             // Email subscription handler
+             const subscribeBtn = document.getElementById('subscribeBtn');
+             const emailInput = document.getElementById('comment');
+             
+             if (subscribeBtn && emailInput) {
+                 subscribeBtn.addEventListener('click', function(e) {
+                     e.preventDefault();
+                     const email = emailInput.value.trim();
+                     
+                     if (!email) {
+                         alert('Please enter your email address');
+                         emailInput.focus();
+                         return;
+                     }
+                     
+                     // Basic email validation
+                     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                     if (!emailRegex.test(email)) {
+                         alert('Please enter a valid email address (e.g., user@example.com)');
+                         emailInput.focus();
+                         return;
+                     }
+                     
+                     // Show success message
+                     alert('Thank you for subscribing! We\'ll send tour updates to: ' + email);
+                     emailInput.value = '';
+                 });
+             }
+             
+             // Tour Search and Filter functionality
+             const tourSearch = document.getElementById('tourSearch');
+             const tourSort = document.getElementById('tourSort');
+             const categoryFilter = document.getElementById('categoryFilter');
+             const toursContainer = document.getElementById('toursContainer');
+             const noResults = document.getElementById('noResults');
+             const tourCards = document.querySelectorAll('.tour_card');
+             
+             let activeCategory = 'all';
+             
+             // Category filter
+             if (categoryFilter) {
+                 categoryFilter.addEventListener('click', function(e) {
+                     if (e.target.classList.contains('category_btn')) {
+                         // Update active button
+                         document.querySelectorAll('.category_btn').forEach(btn => {
+                             btn.classList.remove('active');
+                         });
+                         e.target.classList.add('active');
+                         
+                         activeCategory = e.target.getAttribute('data-category');
+                         filterTours();
+                     }
+                 });
+             }
+             
+             // Search functionality
+             if (tourSearch) {
+                 tourSearch.addEventListener('input', function() {
+                     filterTours();
+                 });
+             }
+             
+             // Sort functionality
+             if (tourSort) {
+                 tourSort.addEventListener('change', function() {
+                     sortTours();
+                 });
+             }
+             
+             function filterTours() {
+                 const searchTerm = tourSearch ? tourSearch.value.toLowerCase() : '';
+                 let visibleCount = 0;
+                 
+                 document.querySelectorAll('.col-lg-3.col-md-6.mb-4').forEach(parent => {
+                     const title = parent.querySelector('.tour_title').textContent.toLowerCase();
+                     const description = parent.querySelector('.tour_description').textContent.toLowerCase();
+                     const category = parent.getAttribute('data-category');
+                     
+                     const matchesSearch = !searchTerm || 
+                                         title.includes(searchTerm) || 
+                                         description.includes(searchTerm);
+                     
+                     const matchesCategory = activeCategory === 'all' || 
+                                           category.includes(activeCategory);
+                     
+                     if (matchesSearch && matchesCategory) {
+                         parent.style.display = 'block';
+                         visibleCount++;
+                     } else {
+                         parent.style.display = 'none';
+                     }
+                 });
+                 
+                 // Show/hide no results message
+                 if (noResults) {
+                     if (visibleCount === 0) {
+                         noResults.style.display = 'block';
+                     } else {
+                         noResults.style.display = 'none';
+                     }
+                 }
+                 
+                 // Sort after filtering
+                 sortTours();
+             }
+             
+             function sortTours() {
+                 const sortValue = tourSort ? tourSort.value : '';
+                 const container = toursContainer;
+                 const cards = Array.from(container.querySelectorAll('.col-lg-3.col-md-6.mb-4'));
+                 
+                 cards.sort((a, b) => {
+                     const aPrice = parseInt(a.getAttribute('data-price'));
+                     const bPrice = parseInt(b.getAttribute('data-price'));
+                     const aDuration = parseInt(a.getAttribute('data-duration'));
+                     const bDuration = parseInt(b.getAttribute('data-duration'));
+                     
+                     switch(sortValue) {
+                         case 'price_asc':
+                             return aPrice - bPrice;
+                         case 'price_desc':
+                             return bPrice - aPrice;
+                         case 'duration_asc':
+                             return aDuration - bDuration;
+                         case 'duration_desc':
+                             return bDuration - aDuration;
+                         default:
+                             return 0;
+                     }
+                 });
+                 
+                 // Reorder cards in container
+                 cards.forEach(card => {
+                     container.appendChild(card);
+                 });
+             }
+             
+             // Animation on scroll
+             const observerOptions = {
+                 threshold: 0.1,
+                 rootMargin: '0px 0px -50px 0px'
+             };
+             
+             const observer = new IntersectionObserver((entries) => {
+                 entries.forEach(entry => {
+                     if (entry.isIntersecting) {
+                         entry.target.classList.add('animated');
+                     }
+                 });
+             }, observerOptions);
+             
+             // Observe all animated elements
+             document.querySelectorAll('.slide-up, .fade-in').forEach(element => {
+                 observer.observe(element);
+             });
+             
+             // Initialize filtering
+             filterTours();
+             
+             // Booking confirmation for logged in users
+             const bookButtons = document.querySelectorAll('.read_bt a[href*="book_tour"]');
+             bookButtons.forEach(button => {
+                 button.addEventListener('click', function(e) {
+                     // Only show confirmation if user is logged in (for Book Now buttons)
+                     if (this.textContent === 'Book Now' || this.textContent.includes('Book Now')) {
+                         e.preventDefault();
+                         const url = this.getAttribute('href');
+                         if (confirm('Are you sure you want to book this tour?')) {
+                             window.location.href = url;
+                         }
+                     }
+                 });
+             });
+         });
+      </script>
+   </body>
+</html>
+{% endblock %}

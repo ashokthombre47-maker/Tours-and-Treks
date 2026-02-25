@@ -1,0 +1,498 @@
+{% extends 'navbar.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <!-- Messages -->
+    {% if messages %}
+    <div class="messages mb-4">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Filters -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8">
+                    <h5 class="card-title mb-3">Filter Bookings</h5>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <select class="form-select" id="statusFilter">
+                                <option value="all">All Status</option>
+                                <option value="Confirmed">Confirmed</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select" id="typeFilter">
+                                <option value="all">All Types</option>
+                                <option value="tour">Tour</option>
+                                <option value="trek">Trek</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="date" class="form-control" id="dateFilter" placeholder="Filter by date">
+                        </div>
+                        <div class="col-md-3">
+                            <button class="btn btn-outline-secondary w-100" id="clearFilters">Clear Filters</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 text-end">
+                    <div class="stats-box">
+                        <h6>Booking Statistics</h6>
+                        <div class="d-flex justify-content-between">
+                            <span>Total: <strong>{{ bookings.count }}</strong></span>
+                            <span>Active: <strong class="text-success">{{ active_bookings }}</strong></span>
+                            <span>Cancelled: <strong class="text-danger">{{ cancelled_bookings }}</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bookings Table -->
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">All Bookings</h5>
+        </div>
+        <div class="card-body">
+            {% if bookings %}
+            <div class="table-responsive">
+                <table class="table table-hover" id="bookingsTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Type</th>
+                            <th>Service</th>
+                            <th>Booking Date</th>
+                            <th>For Date</th>
+                            <th>People</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in bookings %}
+                        <tr class="booking-row" 
+                            data-status="{{ booking.status }}"
+                            data-type="{% if booking.tour %}tour{% elif booking.trek %}trek{% endif %}"
+                            data-date="{{ booking.booking_date|date:'Y-m-d' }}">
+                            <td>
+                                <strong>#{{ booking.id }}</strong>
+                                {% if booking.is_upcoming %}
+                                <span class="badge bg-info badge-sm">Upcoming</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if booking.tour %}
+                                <span class="badge bg-primary">Tour</span>
+                                {% elif booking.trek %}
+                                <span class="badge bg-success">Trek</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    {% if booking.tour and booking.tour.image %}
+                                    <img src="{{ booking.tour.image.url }}" alt="{{ booking.tour.name }}" 
+                                         class="booking-thumb me-2" width="40" height="40">
+                                    {% elif booking.trek and booking.trek.image %}
+                                    <img src="{{ booking.trek.image.url }}" alt="{{ booking.trek.name }}" 
+                                         class="booking-thumb me-2" width="40" height="40">
+                                    {% endif %}
+                                    <div>
+                                        <strong>
+                                            {% if booking.tour %}
+                                                {{ booking.tour.name|truncatechars:30 }}
+                                            {% elif booking.trek %}
+                                                {{ booking.trek.name|truncatechars:30 }}
+                                            {% else %}
+                                                Unknown Service
+                                            {% endif %}
+                                        </strong>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>{{ booking.booking_date|date:"d M Y" }}</td>
+                            <td>{{ booking.booking_for_date|date:"d M Y" }}</td>
+                            <td>{{ booking.number_of_people }}</td>
+                            <td>
+                                <strong>₹{{ booking.total_price }}</strong>
+                                {% if booking.payment_status == 'Paid' %}
+                                <br><span class="badge bg-success badge-sm">Paid</span>
+                                {% elif booking.payment_status == 'Pending' %}
+                                <br><span class="badge bg-warning badge-sm">Pending</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if booking.status == 'Confirmed' %}
+                                    <span class="badge bg-success">{{ booking.status }}</span>
+                                {% elif booking.status == 'Pending' %}
+                                    <span class="badge bg-warning">{{ booking.status }}</span>
+                                {% elif booking.status == 'Completed' %}
+                                    <span class="badge bg-info">{{ booking.status }}</span>
+                                {% elif booking.status == 'Cancelled' %}
+                                    <span class="badge bg-danger">{{ booking.status }}</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">{{ booking.status }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    <button type="button" class="btn btn-sm btn-outline-info" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#viewBookingModal{{ booking.id }}">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    {% if booking.status == 'Pending' or booking.status == 'Confirmed' %}
+                                    <a href="#" class="btn btn-sm btn-outline-danger cancel-booking-btn"
+                                       data-booking-id="{{ booking.id }}"
+                                       data-booking-name="
+                                       {% if booking.tour %}
+                                           {{ booking.tour.name }}
+                                       {% elif booking.trek %}
+                                           {{ booking.trek.name }}
+                                       {% endif %}">
+                                        <i class="fas fa-times"></i>
+                                    </a>
+                                    {% endif %}
+                                    {% if booking.payment_status == 'Pending' and booking.status == 'Confirmed' %}
+                                    <a href="#" class="btn btn-sm btn-outline-success">
+                                        <i class="fas fa-credit-card"></i>
+                                    </a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- View Booking Modal -->
+                        <div class="modal fade" id="viewBookingModal{{ booking.id }}" tabindex="-1">
+                            <div class="modal-dialog modal-lg">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Booking Details - #{{ booking.id }}</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <h6>Booking Information</h6>
+                                                <table class="table table-sm">
+                                                    <tr>
+                                                        <th>Booking ID:</th>
+                                                        <td>#{{ booking.id }}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th>Booking Date:</th>
+                                                        <td>{{ booking.booking_date|date:"d M Y, h:i A" }}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th>Service Date:</th>
+                                                        <td>{{ booking.booking_for_date|date:"d M Y" }}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th>Number of People:</th>
+                                                        <td>{{ booking.number_of_people }}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th>Total Amount:</th>
+                                                        <td><strong>₹{{ booking.total_price }}</strong></td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <h6>Service Details</h6>
+                                                {% if booking.tour %}
+                                                <div class="service-details">
+                                                    <h6>{{ booking.tour.name }}</h6>
+                                                    <p class="small">{{ booking.tour.description|truncatewords:20 }}</p>
+                                                    <p><strong>Type:</strong> Tour</p>
+                                                    <p><strong>Duration:</strong> {{ booking.tour.duration }} days</p>
+                                                </div>
+                                                {% elif booking.trek %}
+                                                <div class="service-details">
+                                                    <h6>{{ booking.trek.name }}</h6>
+                                                    <p class="small">{{ booking.trek.description|truncatewords:20 }}</p>
+                                                    <p><strong>Type:</strong> Trek</p>
+                                                    <p><strong>Difficulty:</strong> {{ booking.trek.difficulty }}</p>
+                                                    <p><strong>Duration:</strong> {{ booking.trek.duration }} days</p>
+                                                </div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row mt-3">
+                                            <div class="col-md-12">
+                                                <h6>Customer Information</h6>
+                                                <table class="table table-sm">
+                                                    <tr>
+                                                        <th>Name:</th>
+                                                        <td>{{ booking.customer_name|default:user.get_full_name }}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th>Email:</th>
+                                                        <td>{{ booking.customer_email|default:user.email }}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th>Phone:</th>
+                                                        <td>{{ booking.customer_phone|default:user.mobile_no }}</td>
+                                                    </tr>
+                                                    {% if booking.special_requirements %}
+                                                    <tr>
+                                                        <th>Special Requirements:</th>
+                                                        <td>{{ booking.special_requirements }}</td>
+                                                    </tr>
+                                                    {% endif %}
+                                                </table>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row mt-3">
+                                            <div class="col-md-6">
+                                                <h6>Payment Status</h6>
+                                                <div class="alert alert-{% if booking.payment_status == 'Paid' %}success{% else %}warning{% endif %}">
+                                                    <strong>{{ booking.payment_status }}</strong>
+                                                    {% if booking.payment_method %}
+                                                    <br>Method: {{ booking.payment_method }}
+                                                    {% endif %}
+                                                    {% if booking.payment_date %}
+                                                    <br>Date: {{ booking.payment_date|date:"d M Y" }}
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <h6>Booking Status</h6>
+                                                <div class="alert alert-{% if booking.status == 'Confirmed' %}success{% elif booking.status == 'Pending' %}warning{% elif booking.status == 'Cancelled' %}danger{% else %}info{% endif %}">
+                                                    <strong>{{ booking.status }}</strong>
+                                                    {% if booking.status_updated_at %}
+                                                    <br>Updated: {{ booking.status_updated_at|date:"d M Y" }}
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                        {% if booking.status == 'Confirmed' %}
+                                        <a href="#" class="btn btn-primary">
+                                            <i class="fas fa-print"></i> Print Ticket
+                                        </a>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            {% if bookings.has_other_pages %}
+            <nav aria-label="Page navigation" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    {% if bookings.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page=1">First</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ bookings.previous_page_number }}">Previous</a>
+                    </li>
+                    {% endif %}
+
+                    {% for num in bookings.paginator.page_range %}
+                        {% if bookings.number == num %}
+                        <li class="page-item active">
+                            <span class="page-link">{{ num }}</span>
+                        </li>
+                        {% elif num > bookings.number|add:'-3' and num < bookings.number|add:'3' %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                        </li>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if bookings.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ bookings.next_page_number }}">Next</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ bookings.paginator.num_pages }}">Last</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+
+            {% else %}
+            <div class="text-center py-5">
+                <i class="fas fa-calendar-times fa-4x text-muted mb-4"></i>
+                <h3 class="text-muted">No Bookings Found</h3>
+                <p class="text-muted mb-4">You haven't made any bookings yet. Start exploring our amazing tours and treks!</p>
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="{% url 'tours' %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-plane"></i> Browse Tours
+                    </a>
+                    <a href="{% url 'treks' %}" class="btn btn-success btn-lg">
+                        <i class="fas fa-hiking"></i> Browse Treks
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Cancel Booking Modal -->
+<div class="modal fade" id="cancelBookingModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title">Cancel Booking</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-4">
+                    <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+                    <h4>Cancel Booking?</h4>
+                    <p class="text-muted">Are you sure you want to cancel booking for <strong id="bookingName"></strong>?</p>
+                    
+                    <div class="alert alert-warning">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>Cancellation Policy:</strong>
+                        <ul class="mb-0 mt-2">
+                            <li>Cancellation 7+ days before: 100% refund</li>
+                            <li>Cancellation 3-7 days before: 50% refund</li>
+                            <li>Cancellation within 48 hours: No refund</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="form-check mt-3">
+                        <input class="form-check-input" type="checkbox" id="confirmCancellation">
+                        <label class="form-check-label" for="confirmCancellation">
+                            I understand the cancellation policy and want to proceed
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Keep Booking</button>
+                <button type="button" class="btn btn-danger" id="confirmCancelBtn" disabled>
+                    <i class="fas fa-times"></i> Cancel Booking
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Filter functionality
+    const statusFilter = document.getElementById('statusFilter');
+    const typeFilter = document.getElementById('typeFilter');
+    const dateFilter = document.getElementById('dateFilter');
+    const clearFiltersBtn = document.getElementById('clearFilters');
+    const bookingRows = document.querySelectorAll('.booking-row');
+    
+    function filterBookings() {
+        const statusValue = statusFilter.value;
+        const typeValue = typeFilter.value;
+        const dateValue = dateFilter.value;
+        
+        bookingRows.forEach(row => {
+            let show = true;
+            
+            // Filter by status
+            if (statusValue !== 'all' && row.dataset.status !== statusValue) {
+                show = false;
+            }
+            
+            // Filter by type
+            if (typeValue !== 'all' && row.dataset.type !== typeValue) {
+                show = false;
+            }
+            
+            // Filter by date
+            if (dateValue && row.dataset.date !== dateValue) {
+                show = false;
+            }
+            
+            if (show) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+    
+    // Event listeners for filters
+    if (statusFilter) statusFilter.addEventListener('change', filterBookings);
+    if (typeFilter) typeFilter.addEventListener('change', filterBookings);
+    if (dateFilter) dateFilter.addEventListener('change', filterBookings);
+    
+    // Clear filters
+    if (clearFiltersBtn) {
+        clearFiltersBtn.addEventListener('click', function() {
+            statusFilter.value = 'all';
+            typeFilter.value = 'all';
+            dateFilter.value = '';
+            filterBookings();
+        });
+    }
+    
+    // Cancel booking functionality
+    let bookingToCancel = null;
+    const cancelBookingBtns = document.querySelectorAll('.cancel-booking-btn');
+    const cancelBookingModal = new bootstrap.Modal(document.getElementById('cancelBookingModal'));
+    const bookingNameElement = document.getElementById('bookingName');
+    const confirmCancellationCheckbox = document.getElementById('confirmCancellation');
+    const confirmCancelBtn = document.getElementById('confirmCancelBtn');
+    
+    cancelBookingBtns.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            bookingToCancel = this.dataset.bookingId;
+            bookingNameElement.textContent = this.dataset.bookingName;
+            cancelBookingModal.show();
+        });
+    });
+    
+    // Enable/disable cancel button based on checkbox
+    if (confirmCancellationCheckbox) {
+        confirmCancellationCheckbox.addEventListener('change', function() {
+            confirmCancelBtn.disabled = !this.checked;
+        });
+    }
+    
+    // Handle cancellation confirmation
+    if (confirmCancelBtn) {
+        confirmCancelBtn.addEventListener('click', function() {
+            if (bookingToCancel) {
+                // Here you would typically make an AJAX request to cancel the booking
+                // For now, we'll redirect to a cancel URL
+                window.location.href = `/booking/cancel/${bookingToCancel}/`;
+            }
+        });
+    }
+    
+    // Initialize tooltips
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+});
+</script>
+{% endblock %}

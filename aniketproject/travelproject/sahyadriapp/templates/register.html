@@ -1,0 +1,932 @@
+{% extends "navbar.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      
+       <style>
+         /* Registration Page Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+/* Registration Section */
+.registration-section {
+    padding: 60px 0;
+    min-height: calc(100vh - 200px);
+    display: flex;
+    align-items: center;
+    background: linear-gradient(rgba(248, 249, 250, 0.9), rgba(233, 236, 239, 0.9)), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.registration-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.registration-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(30, 60, 114, 0.2);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.registration-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 60px rgba(30, 60, 114, 0.3);
+}
+
+/* Registration Header */
+.registration-header {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 50px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.registration-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+    background-size: cover;
+    opacity: 0.1;
+}
+
+.registration-title {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 1;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.registration-subtitle {
+    font-size: 18px;
+    opacity: 0.9;
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Registration Form */
+.registration-form {
+    padding: 50px;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -15px;
+    gap: 20px;
+}
+
+.form-group {
+    flex: 1;
+    min-width: 300px;
+    margin-bottom: 25px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 10px;
+    color: #1e3c72;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-icon {
+    position: relative;
+}
+
+.form-icon i {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #1e3c72;
+    font-size: 18px;
+    z-index: 2;
+}
+
+.form-icon .form-input {
+    padding-left: 55px;
+    padding-right: 20px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid #e0e6ed;
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+    background: #f8fafc;
+    color: #333;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #1e3c72;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(30, 60, 114, 0.1);
+    transform: translateY(-2px);
+}
+
+.form-input::placeholder {
+    color: #a0aec0;
+}
+
+/* Password Container */
+.password-container {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #1e3c72;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 5px;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.toggle-password:hover {
+    color: #2a5298;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* Password Strength */
+.password-strength {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 3px;
+    margin-top: 8px;
+    overflow: hidden;
+    position: relative;
+}
+
+.password-strength-bar {
+    height: 100%;
+    width: 0;
+    transition: all 0.5s ease;
+    border-radius: 3px;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.strength-weak {
+    background: linear-gradient(90deg, #e53e3e, #f56565);
+    width: 25%;
+}
+
+.strength-fair {
+    background: linear-gradient(90deg, #dd6b20, #ed8936);
+    width: 50%;
+}
+
+.strength-good {
+    background: linear-gradient(90deg, #d69e2e, #ecc94b);
+    width: 75%;
+}
+
+.strength-strong {
+    background: linear-gradient(90deg, #38a169, #48bb78);
+    width: 100%;
+}
+
+.password-strength-text {
+    font-size: 12px;
+    color: #718096;
+    margin-top: 5px;
+    text-align: right;
+    font-weight: 500;
+}
+
+/* Terms and Conditions */
+.form-check {
+    display: flex;
+    align-items: flex-start;
+    margin: 30px 0 40px;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 2px solid #e0e6ed;
+}
+
+.form-check-input {
+    margin-right: 15px;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    margin-top: 3px;
+    accent-color: #1e3c72;
+}
+
+.form-check-label {
+    color: #4a5568;
+    font-size: 14px;
+    line-height: 1.6;
+    cursor: pointer;
+    flex: 1;
+}
+
+.form-check-label a {
+    color: #1e3c72;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.form-check-label a:hover {
+    color: #2a5298;
+    text-decoration: underline;
+}
+
+/* Submit Button */
+.submit-btn {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    border: none;
+    padding: 18px 45px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: block;
+    width: 250px;
+    margin: 40px auto 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.submit-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.5s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(30, 60, 114, 0.3);
+}
+
+.submit-btn:hover::before {
+    left: 100%;
+}
+
+.submit-btn:active {
+    transform: translateY(-1px);
+}
+
+.submit-btn i {
+    margin-right: 10px;
+}
+
+/* Login Link */
+.login-link {
+    text-align: center;
+    margin-top: 30px;
+    color: #4a5568;
+    font-size: 16px;
+}
+
+.login-link a {
+    color: #1e3c72;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 5px;
+    transition: all 0.3s ease;
+}
+
+.login-link a:hover {
+    color: #2a5298;
+    text-decoration: underline;
+}
+
+/* Messages Container */
+.messages-container {
+    max-width: 800px;
+    margin: 0 auto 30px;
+}
+
+.alert {
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 2px solid transparent;
+    font-weight: 500;
+    position: relative;
+    animation: slideDown 0.5s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    border-color: #28a745;
+    color: #155724;
+}
+
+.alert-error, .alert-danger {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    border-color: #dc3545;
+    color: #721c24;
+}
+
+.alert-info {
+    background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+    border-color: #17a2b8;
+    color: #0c5460;
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+    border-color: #ffc107;
+    color: #856404;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: inherit;
+    opacity: 0.8;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+.close:hover {
+    opacity: 1;
+}
+
+/* Error Messages */
+.error-message {
+    color: #e53e3e;
+    font-size: 13px;
+    margin-top: 8px;
+    display: none;
+    font-weight: 500;
+    padding-left: 5px;
+}
+
+.form-text.text-muted {
+    font-size: 12px;
+    color: #718096;
+    margin-top: 5px;
+    display: block;
+    padding-left: 5px;
+}
+
+/* Form Validation States */
+.form-input.error {
+    border-color: #e53e3e;
+    background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+}
+
+.form-input.success {
+    border-color: #38a169;
+    background: linear-gradient(135deg, #f0fff4 0%, #c6f6d5 100%);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .registration-section {
+        padding: 30px 15px;
+        background-attachment: scroll;
+    }
+    
+    .registration-header {
+        padding: 40px 25px;
+    }
+    
+    .registration-title {
+        font-size: 28px;
+    }
+    
+    .registration-subtitle {
+        font-size: 16px;
+    }
+    
+    .registration-form {
+        padding: 30px 25px;
+    }
+    
+    .form-group {
+        min-width: 100%;
+        margin-bottom: 20px;
+    }
+    
+    .form-row {
+        margin: 0;
+        gap: 15px;
+    }
+    
+    .submit-btn {
+        width: 100%;
+        max-width: 300px;
+        padding: 16px 30px;
+        font-size: 16px;
+    }
+    
+    .form-check {
+        padding: 15px;
+        margin: 25px 0 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .registration-title {
+        font-size: 24px;
+    }
+    
+    .registration-subtitle {
+        font-size: 14px;
+    }
+    
+    .registration-header {
+        padding: 30px 20px;
+    }
+    
+    .registration-form {
+        padding: 25px 20px;
+    }
+    
+    .form-input {
+        padding: 14px 15px;
+        font-size: 15px;
+    }
+    
+    .form-icon .form-input {
+        padding-left: 50px;
+    }
+    
+    .form-icon i {
+        left: 15px;
+        font-size: 16px;
+    }
+    
+    .submit-btn {
+        padding: 14px 25px;
+        font-size: 15px;
+    }
+}
+
+/* Form Loading State */
+.loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* Floating Labels Animation */
+.form-group {
+    position: relative;
+}
+
+.form-label {
+    transition: all 0.3s ease;
+    transform-origin: left top;
+}
+
+.form-input:focus + .form-label,
+.form-input:not(:placeholder-shown) + .form-label {
+    transform: translateY(-5px) scale(0.9);
+    color: #2a5298;
+}
+
+/* Gradient Border Effect */
+.registration-card {
+    position: relative;
+}
+
+.registration-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #1e3c72, #2a5298, #17a2b8, #28a745);
+    border-radius: 22px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.registration-card:hover::before {
+    opacity: 0.3;
+    animation: gradientMove 3s ease infinite;
+}
+
+@keyframes gradientMove {
+    0%, 100% {
+        filter: hue-rotate(0deg);
+    }
+    50% {
+        filter: hue-rotate(45deg);
+    }
+}
+
+/* Custom Scrollbar */
+.registration-form {
+    max-height: 80vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #1e3c72 #f1f1f1;
+}
+
+.registration-form::-webkit-scrollbar {
+    width: 8px;
+}
+
+.registration-form::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.registration-form::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    border-radius: 10px;
+}
+
+.registration-form::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+}
+       </style>
+   </head>
+   <body>
+      
+      <!-- Registration Section -->
+      <div class="registration-section">
+         <div class="container registration-container">
+            <div class="registration-card">
+               <div class="registration-header">
+                  <h1 class="registration-title">Join Our Adventure Community</h1>
+                  <p class="registration-subtitle">Create your account to book amazing treks and tours</p>
+               </div>
+               
+               <!-- Display Django messages -->
+               {% if messages %}
+               <div class="messages-container">
+                  {% for message in messages %}
+                  <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                     {{ message }}
+                     <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                     </button>
+                  </div>
+                  {% endfor %}
+               </div>
+               {% endif %}
+               
+               <form method="POST" class="registration-form" id="registrationForm">
+                  {% csrf_token %}
+                  
+                  <!-- Django Form Fields with error handling -->
+                  <div class="form-row">
+                     <!-- Username Field -->
+                     <div class="form-group">
+                        <label class="form-label" for="id_username">
+                           <i class="fa fa-user" aria-hidden="true"></i> Username
+                        </label>
+                        <div class="form-icon">
+                           <i class="fa fa-user"></i>
+                           {{ form.username }}
+                        </div>
+                        {% if form.username.errors %}
+                        <div class="error-message" style="display: block;">
+                           {{ form.username.errors.0 }}
+                        </div>
+                        {% endif %}
+                        <small class="form-text text-muted">{{ form.username.help_text }}</small>
+                     </div>
+                     
+                     <!-- Email Field -->
+                     <div class="form-group">
+                        <label class="form-label" for="id_email">
+                           <i class="fa fa-envelope" aria-hidden="true"></i> Email Address
+                        </label>
+                        <div class="form-icon">
+                           <i class="fa fa-envelope"></i>
+                           {{ form.email }}
+                        </div>
+                        {% if form.email.errors %}
+                        <div class="error-message" style="display: block;">
+                           {{ form.email.errors.0 }}
+                        </div>
+                        {% endif %}
+                     </div>
+                  </div>
+                  
+                  <div class="form-row">
+                     <!-- First Name Field -->
+                     <div class="form-group">
+                        <label class="form-label" for="id_first_name">
+                           <i class="fa fa-id-card" aria-hidden="true"></i> First Name
+                        </label>
+                        <div class="form-icon">
+                           <i class="fa fa-id-card"></i>
+                           {{ form.first_name }}
+                        </div>
+                        {% if form.first_name.errors %}
+                        <div class="error-message" style="display: block;">
+                           {{ form.first_name.errors.0 }}
+                        </div>
+                        {% endif %}
+                     </div>
+                     
+                     <!-- Last Name Field -->
+                     <div class="form-group">
+                        <label class="form-label" for="id_last_name">
+                           <i class="fa fa-id-card" aria-hidden="true"></i> Last Name
+                        </label>
+                        <div class="form-icon">
+                           <i class="fa fa-id-card"></i>
+                           {{ form.last_name }}
+                        </div>
+                        {% if form.last_name.errors %}
+                        <div class="error-message" style="display: block;">
+                           {{ form.last_name.errors.0 }}
+                        </div>
+                        {% endif %}
+                     </div>
+                  </div>
+                  
+                  <div class="form-row">
+                     <!-- Password Field -->
+                     <div class="form-group">
+                        <label class="form-label" for="id_password1">
+                           <i class="fa fa-lock" aria-hidden="true"></i> Password
+                        </label>
+                        <div class="form-icon password-container">
+                           <i class="fa fa-lock"></i>
+                           {{ form.password1 }}
+                           <button type="button" class="toggle-password" id="togglePassword">
+                              <i class="fa fa-eye"></i>
+                           </button>
+                        </div>
+                        {% if form.password1.errors %}
+                        <div class="error-message" style="display: block;">
+                           {{ form.password1.errors.0 }}
+                        </div>
+                        {% endif %}
+                        <small class="form-text text-muted">{{ form.password1.help_text }}</small>
+                        <div class="password-strength">
+                           <div class="password-strength-bar" id="passwordStrengthBar"></div>
+                        </div>
+                        <div class="password-strength-text" id="passwordStrengthText"></div>
+                     </div>
+                     
+                     <!-- Confirm Password Field -->
+                     <div class="form-group">
+                        <label class="form-label" for="id_password2">
+                           <i class="fa fa-lock" aria-hidden="true"></i> Confirm Password
+                        </label>
+                        <div class="form-icon password-container">
+                           <i class="fa fa-lock"></i>
+                           {{ form.password2 }}
+                           <button type="button" class="toggle-password" id="toggleConfirmPassword">
+                              <i class="fa fa-eye"></i>
+                           </button>
+                        </div>
+                        {% if form.password2.errors %}
+                        <div class="error-message" style="display: block;">
+                           {{ form.password2.errors.0 }}
+                        </div>
+                        {% endif %}
+                     </div>
+                  </div>
+                  
+                  <div class="form-row">
+                     <!-- Mobile Number Field -->
+                     <div class="form-group">
+                        <label class="form-label" for="id_mobile_no">
+                           <i class="fa fa-phone" aria-hidden="true"></i> Mobile Number
+                        </label>
+                        <div class="form-icon">
+                           <i class="fa fa-phone"></i>
+                           {{ form.mobile_no }}
+                        </div>
+                        {% if form.mobile_no.errors %}
+                        <div class="error-message" style="display: block;">
+                           {{ form.mobile_no.errors.0 }}
+                        </div>
+                        {% endif %}
+                        <small class="form-text text-muted">{{ form.mobile_no.help_text }}</small>
+                     </div>
+                     
+                     <!-- Address Field -->
+                     <div class="form-group">
+                        <label class="form-label" for="id_address">
+                           <i class="fa fa-home" aria-hidden="true"></i> Address
+                        </label>
+                        <div class="form-icon">
+                           <i class="fa fa-home"></i>
+                           {{ form.address }}
+                        </div>
+                        {% if form.address.errors %}
+                        <div class="error-message" style="display: block;">
+                           {{ form.address.errors.0 }}
+                        </div>
+                        {% endif %}
+                     </div>
+                  </div>
+                  
+                  <!-- Terms and Conditions -->
+                  <div class="form-check">
+                     {{ form.terms }}
+                     <label class="form-check-label" for="id_terms">
+                        I agree to the <a href="#" id="termsLink">Terms and Conditions</a> and 
+                        <a href="#" id="privacyLink">Privacy Policy</a>
+                     </label>
+                     {% if form.terms.errors %}
+                     <div class="error-message" style="display: block;">
+                        {{ form.terms.errors.0 }}
+                     </div>
+                     {% endif %}
+                  </div>
+                  
+                  <!-- Submit Button -->
+                  <button type="submit" 
+                          class="submit-btn" 
+                          name="submit">
+                     <i class="fa fa-user-plus" aria-hidden="true"></i> Create Account
+                  </button>
+                  
+                  <!-- Login Link -->
+                  <div class="login-link">
+                     Already have an account? <a href="{% url 'login' %}">Login here</a>
+                  </div>
+               </form>
+            </div>
+         </div>
+      </div>
+      
+      <!-- Terms and Conditions Modals -->
+      <!-- ... (keep your modal code from previous) ... -->
+      
+      <!-- JavaScript with AJAX validation -->
+      <script>
+         document.addEventListener('DOMContentLoaded', function() {
+             // ... (keep all your JavaScript from previous code) ...
+             
+             // AJAX validation for username
+             const usernameInput = document.getElementById('id_username');
+             if (usernameInput) {
+                 usernameInput.addEventListener('blur', function() {
+                     const username = this.value.trim();
+                     if (username.length > 3) {
+                         fetch('/api/check-username/', {
+                             method: 'POST',
+                             headers: {
+                                 'Content-Type': 'application/json',
+                                 'X-CSRFToken': '{{ csrf_token }}'
+                             },
+                             body: JSON.stringify({username: username})
+                         })
+                         .then(response => response.json())
+                         .then(data => {
+                             if (data.exists) {
+                                 showError(usernameInput, 'username-error', 'This username is already taken.');
+                             } else {
+                                 clearError(usernameInput);
+                             }
+                         });
+                     }
+                 });
+             }
+             
+             // AJAX validation for email
+             const emailInput = document.getElementById('id_email');
+             if (emailInput) {
+                 emailInput.addEventListener('blur', function() {
+                     const email = this.value.trim();
+                     if (email.includes('@')) {
+                         fetch('/api/check-email/', {
+                             method: 'POST',
+                             headers: {
+                                 'Content-Type': 'application/json',
+                                 'X-CSRFToken': '{{ csrf_token }}'
+                             },
+                             body: JSON.stringify({email: email})
+                         })
+                         .then(response => response.json())
+                         .then(data => {
+                             if (data.exists) {
+                                 showError(emailInput, 'email-error', 'This email is already registered.');
+                             } else {
+                                 clearError(emailInput);
+                             }
+                         });
+                     }
+                 });
+             }
+             
+             // AJAX validation for mobile
+             const mobileInput = document.getElementById('id_mobile_no');
+             if (mobileInput) {
+                 mobileInput.addEventListener('blur', function() {
+                     const mobile = this.value.trim();
+                     if (mobile.length === 10) {
+                         fetch('/api/check-mobile/', {
+                             method: 'POST',
+                             headers: {
+                                 'Content-Type': 'application/json',
+                                 'X-CSRFToken': '{{ csrf_token }}'
+                             },
+                             body: JSON.stringify({mobile_no: mobile})
+                         })
+                         .then(response => response.json())
+                         .then(data => {
+                             if (data.exists) {
+                                 showError(mobileInput, 'mobile-error', 'This mobile number is already registered.');
+                             } else if (!data.valid) {
+                                 showError(mobileInput, 'mobile-error', 'Please enter a valid 10-digit mobile number.');
+                             } else {
+                                 clearError(mobileInput);
+                             }
+                         });
+                     }
+                 });
+             }
+         });
+      </script>
+   </body>
+</html>
+{% endblock %} 
